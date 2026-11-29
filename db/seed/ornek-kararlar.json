@@ -1,0 +1,142 @@
+[
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-is-001", "mahkeme": "Yargıtay 9. Hukuk Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2022/1001", "karar_no": "ÖRNEK-2023/2001", "karar_tarihi": "2023-03-14",
+    "alan": "is", "konu": "Fazla çalışma ücretinin tanık beyanıyla ispatı",
+    "ozet": "Fazla çalışma iddiası bordro ile ispatlanamıyorsa tanık beyanına başvurulabilir; ancak işveren ile husumetli tanıkların beyanları başka delillerle desteklenmedikçe hükme esas alınamaz ve hakkaniyet indirimi uygulanmalıdır.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Davacı işçi, haftada 60 saat çalıştığını ileri sürerek fazla çalışma alacağı talep etmiştir. Dosyada imzalı bordrolarda fazla çalışma tahakkuku bulunmamaktadır. Davacı tanıklarının her ikisinin de davalı işverene karşı alacak davası açtığı anlaşılmaktadır. Husumetli tanık beyanları, işyeri giriş-çıkış kayıtları gibi objektif delillerle desteklenmedikçe tek başına hükme esas alınamaz. Ayrıca tanık beyanına dayanılarak hesaplanan fazla çalışma alacağından makul oranda hakkaniyet indirimi yapılması gerekir. Mahkemece bu hususlar gözetilmeden karar verilmesi bozmayı gerektirmiştir.",
+    "anahtar_kelimeler": ["fazla mesai", "fazla çalışma", "tanık", "husumet", "hakkaniyet indirimi", "bordro", "ispat"],
+    "ilgili_mevzuat": ["4857 sayılı İş Kanunu m. 41", "4857 sayılı İş Kanunu m. 63"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-is-002", "mahkeme": "Yargıtay 9. Hukuk Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2022/1002", "karar_no": "ÖRNEK-2023/2002", "karar_tarihi": "2023-05-02",
+    "alan": "is", "konu": "Haklı fesihte altı iş günlük hak düşürücü süre",
+    "ozet": "İşveren, ahlak ve iyi niyet kurallarına aykırı davranışı öğrendiği günden itibaren altı iş günü içinde fesih hakkını kullanmazsa haklı nedenle fesih hakkı düşer; geç yapılan fesih haksız sayılır ve kıdem ile ihbar tazminatı doğar.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Davalı işveren, davacının işyerinde kavga ettiğini tutanakla tespit etmiş, ancak iş sözleşmesini olaydan ve olayın öğrenilmesinden 19 gün sonra feshetmiştir. 4857 sayılı Kanun'un 26. maddesindeki altı iş günlük süre hak düşürücü niteliktedir ve mahkemece kendiliğinden gözetilir. Disiplin kurulu süreci bu süreyi ancak kurulun karar verdiği tarihten başlatacak şekilde etkiler; somut olayda disiplin kurulu öngörülmemiştir. Fesih süresinde yapılmadığından haklı nedene dayanmamaktadır; kıdem ve ihbar tazminatı taleplerinin kabulü gerekir.",
+    "anahtar_kelimeler": ["haklı fesih", "hak düşürücü süre", "altı iş günü", "kıdem tazminatı", "ihbar tazminatı", "tutanak", "disiplin kurulu"],
+    "ilgili_mevzuat": ["4857 sayılı İş Kanunu m. 25/II", "4857 sayılı İş Kanunu m. 26"],
+    "sonuc": "Onama", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-is-003", "mahkeme": "Yargıtay 9. Hukuk Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2023/1003", "karar_no": "ÖRNEK-2023/2003", "karar_tarihi": "2023-09-19",
+    "alan": "is", "konu": "İşe iade davasında iş güvencesi şartları",
+    "ozet": "İşe iade davası açabilmek için işyerinde otuz veya daha fazla işçi çalışması, işçinin en az altı aylık kıdeminin bulunması ve belirsiz süreli sözleşmeyle çalışması gerekir; fesihten itibaren bir ay içinde arabulucuya başvurulmamışsa dava usulden reddedilir.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Davacı, iş sözleşmesinin geçerli neden olmaksızın feshedildiğini ileri sürerek işe iadesini talep etmiştir. Dosya kapsamından davacının fesih bildiriminin tebliğinden 41 gün sonra arabuluculuk bürosuna başvurduğu anlaşılmaktadır. 7036 sayılı Kanun uyarınca arabulucuya başvuru bir aylık süre içinde yapılmalıdır; bu süre hak düşürücüdür. Ayrıca işverenin aynı iş kolundaki tüm işyerlerindeki işçi sayısı birlikte değerlendirilmelidir. Süre geçirildiğinden davanın usulden reddi isabetlidir.",
+    "anahtar_kelimeler": ["işe iade", "iş güvencesi", "otuz işçi", "altı ay kıdem", "arabulucu", "geçerli neden", "hak düşürücü süre"],
+    "ilgili_mevzuat": ["4857 sayılı İş Kanunu m. 18", "4857 sayılı İş Kanunu m. 20", "7036 sayılı İş Mahkemeleri Kanunu m. 3"],
+    "sonuc": "Onama", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-is-004", "mahkeme": "Yargıtay 9. Hukuk Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2023/1004", "karar_no": "ÖRNEK-2024/2004", "karar_tarihi": "2024-01-23",
+    "alan": "is", "konu": "Kıdem tazminatı hesabında giydirilmiş ücret",
+    "ozet": "Kıdem tazminatı, işçiye sürekli ve düzenli olarak sağlanan yol, yemek, ikramiye gibi para ve parayla ölçülebilen menfaatler eklenerek bulunan giydirilmiş brüt ücret üzerinden hesaplanır; arızi ödemeler hesaba katılmaz.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Bilirkişi raporunda kıdem tazminatı çıplak ücret üzerinden hesaplanmıştır. Oysa davacıya her ay düzenli olarak yemek kartı ve servis yerine yol parası ödendiği banka kayıtlarıyla sabittir. 1475 sayılı Kanun'un yürürlükte olan 14. maddesi uyarınca bu ödemelerin hesaba katılması gerekir. Buna karşılık bir defaya mahsus ödenen bayram primi arızi nitelikte olup giydirilmiş ücrete eklenemez. Kıdem tazminatı tavanı da ayrıca gözetilmelidir.",
+    "anahtar_kelimeler": ["kıdem tazminatı", "giydirilmiş ücret", "yemek", "yol", "ikramiye", "bilirkişi", "tavan"],
+    "ilgili_mevzuat": ["1475 sayılı İş Kanunu m. 14", "4857 sayılı İş Kanunu m. 32"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-is-005", "mahkeme": "Yargıtay Hukuk Genel Kurulu (ÖRNEK)",
+    "esas_no": "ÖRNEK-2023/1005", "karar_no": "ÖRNEK-2024/2005", "karar_tarihi": "2024-04-10",
+    "alan": "is", "konu": "Mobbing iddiasında ispat yükü ve manevi tazminat",
+    "ozet": "Psikolojik taciz iddiasında işçi, sistematik ve süreklilik gösteren davranışları güçlü emarelerle ortaya koymalıdır; tek seferlik tartışmalar mobbing sayılmaz. Emareler ortaya konulduğunda aksini ispat yükü işverene geçer.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Davacı, yöneticisinin kendisini toplantılardan dışladığını, görev tanımı dışında işler verdiğini ve diğer çalışanların önünde aşağıladığını ileri sürmüştür. Tanık beyanları ve e-posta yazışmaları, davranışların sekiz ay boyunca sistematik biçimde sürdüğünü göstermektedir. Bu durumda işveren, davranışların objektif ve iş gereklerine dayandığını ispat etmelidir. İşveren bu yükü yerine getirememiştir. Davacının haklı nedenle feshi yerinde olup manevi tazminat talebinin kabulü gerekir.",
+    "anahtar_kelimeler": ["mobbing", "psikolojik taciz", "manevi tazminat", "ispat yükü", "emare", "haklı fesih", "e-posta"],
+    "ilgili_mevzuat": ["6098 sayılı Türk Borçlar Kanunu m. 417", "4857 sayılı İş Kanunu m. 24/II"],
+    "sonuc": "Onama", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-is-006", "mahkeme": "Yargıtay 9. Hukuk Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2024/1006", "karar_no": "ÖRNEK-2024/2006", "karar_tarihi": "2024-06-18",
+    "alan": "is", "konu": "Yıllık izin ücretinin ispatı ve zamanaşımı",
+    "ozet": "Yıllık izinlerin kullandırıldığını ispat yükü işverendedir ve bu ispat imzalı izin defteri veya eşdeğer yazılı belgeyle yapılmalıdır; kullanılmayan izin ücreti iş sözleşmesinin sona ermesiyle muaccel olur ve zamanaşımı o tarihten başlar.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Davalı işveren, davacının yıllık izinlerini kullandığını tanık beyanlarıyla ispat etmeye çalışmıştır. Yıllık izin kullanımı yazılı belgeyle ispat edilmelidir; tanık beyanı bu konuda yeterli değildir. Kullandırılmayan izin ücreti, iş sözleşmesinin sona erdiği tarihte muaccel hale gelir; beş yıllık zamanaşımı süresi de bu tarihten itibaren işler. Mahkemece zamanaşımı itirazının çalışma süresinin başlangıcından itibaren değerlendirilmesi hatalıdır.",
+    "anahtar_kelimeler": ["yıllık izin", "izin ücreti", "zamanaşımı", "izin defteri", "ispat yükü", "muacceliyet"],
+    "ilgili_mevzuat": ["4857 sayılı İş Kanunu m. 53", "4857 sayılı İş Kanunu m. 59"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-ceza-001", "mahkeme": "Yargıtay Ceza Genel Kurulu (ÖRNEK)",
+    "esas_no": "ÖRNEK-2022/3001", "karar_no": "ÖRNEK-2023/4001", "karar_tarihi": "2023-02-21",
+    "alan": "ceza", "konu": "Arama kararı olmaksızın yapılan aramada elde edilen delil",
+    "ozet": "Hâkim kararı veya gecikmesinde sakınca bulunan hallerde Cumhuriyet savcısının yazılı emri olmaksızın konutta yapılan aramada elde edilen deliller hukuka aykırıdır ve hükme esas alınamaz.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Kolluk görevlileri, ihbar üzerine sanığın konutuna girerek arama yapmış ve uyuşturucu madde ele geçirmiştir. Dosyada hâkim kararı veya savcılık yazılı emri bulunmamaktadır; sonradan alınan onay arama işlemini hukuka uygun hale getirmez. Anayasa'nın 38/6. maddesi ve CMK'nın 206/2-a ile 217/2. maddeleri uyarınca hukuka aykırı yöntemle elde edilen deliller hükme esas alınamaz. Başkaca hukuka uygun delil bulunmadığından sanığın beraatine karar verilmesi gerekir.",
+    "anahtar_kelimeler": ["arama kararı", "hukuka aykırı delil", "konut araması", "uyuşturucu", "beraat", "kolluk", "yazılı emir"],
+    "ilgili_mevzuat": ["5271 sayılı CMK m. 116", "5271 sayılı CMK m. 119", "5271 sayılı CMK m. 206", "5271 sayılı CMK m. 217", "Anayasa m. 38"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-ceza-002", "mahkeme": "Yargıtay 1. Ceza Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2022/3002", "karar_no": "ÖRNEK-2023/4002", "karar_tarihi": "2023-06-07",
+    "alan": "ceza", "konu": "Meşru müdafaa ve sınırın mazur görülebilecek heyecanla aşılması",
+    "ozet": "Haksız saldırının varlığı, saldırıyla savunma arasındaki orantı ve saldırının devam edip etmediği olayın bütün koşullarıyla değerlendirilmelidir; sınır heyecan, korku veya telaştan kaynaklanarak aşılmışsa faile ceza verilmez.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Gece saatlerinde iş yerine bıçakla giren mağdurun saldırısına uğrayan sanık, eline geçen sopayla mağduru yaralamıştır. Olayın gece meydana gelmesi, saldırganın silahlı olması ve sanığın kaçma imkânının bulunmaması birlikte değerlendirildiğinde sanığın korku ve telaş içinde hareket ettiği kabul edilmelidir. TCK 27/2 uyarınca meşru müdafaada sınırın mazur görülebilecek bir heyecan, korku veya telaştan dolayı aşılması halinde faile ceza verilmez. Sanık hakkında mahkumiyet kararı verilmesi hatalıdır.",
+    "anahtar_kelimeler": ["meşru müdafaa", "sınırın aşılması", "heyecan", "korku", "telaş", "haksız saldırı", "orantılılık", "yaralama"],
+    "ilgili_mevzuat": ["5237 sayılı TCK m. 25", "5237 sayılı TCK m. 27"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-ceza-003", "mahkeme": "Yargıtay 10. Ceza Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2023/3003", "karar_no": "ÖRNEK-2023/4003", "karar_tarihi": "2023-10-11",
+    "alan": "ceza", "konu": "Uyuşturucu ticareti ile kullanmak için bulundurma ayrımı",
+    "ozet": "Ele geçen maddenin miktarı, paketlenme şekli, hassas terazi bulunup bulunmadığı, sanığın kullanıcı olup olmadığı ve satış eylemine dair başka delil bulunup bulunmadığı birlikte değerlendirilmeden ticaret suçundan mahkumiyet hükmü kurulamaz.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Sanığın üzerinde 4,2 gram esrar ele geçirilmiş, sanık maddeyi kendi kullanımı için bulundurduğunu savunmuştur. Maddenin tek parça halinde olması, satışa hazır paketler veya hassas terazi bulunmaması, sanığın idrar tahlilinin pozitif çıkması ve satın alan kişiye ilişkin herhangi bir tespit yapılmamış olması karşısında eylemin TCK 191 kapsamında kalıp kalmadığı tartışılmalıdır. Şüpheden sanık yararlanır ilkesi gereği ticaret kastı ispatlanamamıştır.",
+    "anahtar_kelimeler": ["uyuşturucu ticareti", "kullanmak için bulundurma", "esrar", "hassas terazi", "şüpheden sanık yararlanır", "suç vasfı"],
+    "ilgili_mevzuat": ["5237 sayılı TCK m. 188", "5237 sayılı TCK m. 191"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-ceza-004", "mahkeme": "Yargıtay 2. Ceza Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2023/3004", "karar_no": "ÖRNEK-2024/4004", "karar_tarihi": "2024-02-27",
+    "alan": "ceza", "konu": "Hükmün açıklanmasının geri bırakılması şartlarının tartışılması",
+    "ozet": "Sanığın kabul etmediğini beyan etmesi dışında, HAGB şartlarının (iki yıl veya daha az ceza, kasıtlı suçtan sabıka olmaması, zararın giderilmesi, yeniden suç işlemeyeceğine kanaat) gerekçeli olarak tartışılmaması bozma nedenidir.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Sanık hakkında hırsızlık suçundan bir yıl sekiz ay hapis cezası verilmiş, ancak hükmün açıklanmasının geri bırakılmasına yer olmadığına 'sanığın kişiliği' denilerek soyut gerekçeyle karar verilmiştir. Sanığın sabıkası bulunmamakta olup mağdurun zararı kovuşturma aşamasında giderilmiştir. CMK 231/6 maddesindeki şartların somut ve denetlenebilir gerekçeyle tartışılması gerekir. Soyut gerekçe hukuka aykırıdır.",
+    "anahtar_kelimeler": ["hükmün açıklanmasının geri bırakılması", "hagb", "gerekçe", "zararın giderilmesi", "sabıka", "hırsızlık"],
+    "ilgili_mevzuat": ["5271 sayılı CMK m. 231", "5237 sayılı TCK m. 141"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-ceza-005", "mahkeme": "Yargıtay Ceza Genel Kurulu (ÖRNEK)",
+    "esas_no": "ÖRNEK-2023/3005", "karar_no": "ÖRNEK-2024/4005", "karar_tarihi": "2024-05-14",
+    "alan": "ceza", "konu": "Müdafi yokluğunda alınan kolluk ifadesinin hükme esas alınması",
+    "ozet": "Müdafi hazır bulunmaksızın kollukta alınan ve hâkim veya mahkeme huzurunda doğrulanmayan ifade hükme esas alınamaz; sanığın kovuşturmada ifadesini reddetmesi halinde bu ifade tek başına mahkumiyete dayanak yapılamaz.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Sanık kollukta müdafi olmaksızın verdiği ifadede suçu ikrar etmiş, ancak duruşmada bu ifadenin baskı altında alındığını belirterek kabul etmemiştir. CMK 148/4 uyarınca müdafi hazır bulunmaksızın kollukta alınan ifade, hâkim veya mahkeme huzurunda sanık tarafından doğrulanmadıkça hükme esas alınamaz. Dosyada başkaca güvenilir ve denetlenebilir delil bulunmadığından mahkumiyet hükmü hukuka aykırıdır.",
+    "anahtar_kelimeler": ["kolluk ifadesi", "müdafi", "ikrar", "ifade alma", "hukuka aykırı delil", "baskı"],
+    "ilgili_mevzuat": ["5271 sayılı CMK m. 147", "5271 sayılı CMK m. 148", "5271 sayılı CMK m. 150"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-ceza-006", "mahkeme": "Yargıtay 3. Ceza Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2024/3006", "karar_no": "ÖRNEK-2024/4006", "karar_tarihi": "2024-07-09",
+    "alan": "ceza", "konu": "Haksız tahrik indirimi ve oranının belirlenmesi",
+    "ozet": "Mağdurun sanığa yönelik hakaret ve tehdit içeren önceki davranışları haksız tahrik oluşturur; indirim oranı, haksız fiilin ağırlığı ve olayın gelişimi gözetilerek gerekçeli biçimde belirlenmelidir.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Olay günü mağdurun sanığın ailesine yönelik ağır hakaretler ettiği ve tehdit içeren mesajlar gönderdiği, bunun üzerine sanığın mağduru yaraladığı anlaşılmaktadır. Mahkemece haksız tahrik hükümleri uygulanmış, ancak asgari oranda indirim yapılması gerekçelendirilmemiştir. Haksız fiilin ağırlığı ve sanığın hiddet veya şiddetli elemin etkisi altında olduğu dikkate alındığında indirim oranının gerekçeli olarak belirlenmesi gerekir.",
+    "anahtar_kelimeler": ["haksız tahrik", "indirim oranı", "hakaret", "tehdit", "yaralama", "gerekçe", "hiddet"],
+    "ilgili_mevzuat": ["5237 sayılı TCK m. 29", "5237 sayılı TCK m. 86"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-ceza-007", "mahkeme": "Yargıtay 12. Ceza Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2024/3007", "karar_no": "ÖRNEK-2024/4007", "karar_tarihi": "2024-09-24",
+    "alan": "ceza", "konu": "Trafik kazasında taksirli yaralamada kusur oranı ve bilirkişi raporu",
+    "ozet": "Taksirli suçlarda sanığın kusur durumu, raporlar arasındaki çelişki giderilmeden belirlenemez; çelişki halinde Adli Tıp Kurumu veya üniversiteden heyet raporu alınmalıdır.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Trafik kazası sonucu mağdurun yaralandığı olayda kolluk tarafından düzenlenen kaza tespit tutanağında sanık asli kusurlu, mahkemece alınan bilirkişi raporunda ise tali kusurlu kabul edilmiştir. Kusur oranındaki bu çelişki giderilmeden ve heyet raporu alınmadan sanığın asli kusurlu olduğu kabul edilerek hüküm kurulması hatalıdır. Kusur durumu TCK 22. madde uyarınca cezanın belirlenmesinde de etkilidir.",
+    "anahtar_kelimeler": ["taksirli yaralama", "trafik kazası", "kusur oranı", "bilirkişi", "çelişki", "heyet raporu", "kaza tespit tutanağı"],
+    "ilgili_mevzuat": ["5237 sayılı TCK m. 22", "5237 sayılı TCK m. 89", "5271 sayılı CMK m. 67"],
+    "sonuc": "Bozma", "ornek_veri": true
+  },
+  {
+    "kaynak": "ornek", "kaynak_id": "ornek-ceza-008", "mahkeme": "Yargıtay 15. Ceza Dairesi (ÖRNEK)",
+    "esas_no": "ÖRNEK-2024/3008", "karar_no": "ÖRNEK-2025/4008", "karar_tarihi": "2025-01-15",
+    "alan": "ceza", "konu": "Dolandırıcılıkta hile unsuru ve hukuki uyuşmazlık ayrımı",
+    "ozet": "Taraflar arasındaki ilişki ticari bir borcun ödenmemesinden ibaretse ve sanık mağduru aldatmaya elverişli bir hile kullanmamışsa eylem dolandırıcılık suçunu oluşturmaz; uyuşmazlık hukuki niteliktedir.",
+    "tam_metin": "ÖRNEK VERİ — gerçek bir mahkeme kararı değildir. Sanık, mağdurdan aldığı malların bedelini ödememiştir. Taraflar arasında daha önceden süregelen ticari ilişki bulunduğu, ödemelerin bir kısmının yapıldığı ve sanığın sonradan ekonomik sıkıntıya düştüğü anlaşılmaktadır. Mağdurun iradesini sakatlayacak nitelikte, denetim imkânını ortadan kaldıran bir hile kullanıldığına dair delil yoktur. Eylem hukuki uyuşmazlık niteliğinde olup sanığın beraatine karar verilmelidir.",
+    "anahtar_kelimeler": ["dolandırıcılık", "hile", "hukuki uyuşmazlık", "ticari ilişki", "borç", "beraat"],
+    "ilgili_mevzuat": ["5237 sayılı TCK m. 157", "5237 sayılı TCK m. 158"],
+    "sonuc": "Bozma", "ornek_veri": true
+  }
+]

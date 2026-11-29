@@ -1,1 +1,62 @@
-# hukuk-platform
+# Dava Asistanı
+
+Türk avukatları için dava dosyası analiz platformu. Avukat dava dosyasını (PDF, Word veya metin) yükler; sistem dosyayı bir avukat gibi okur, iş hukuku ve ceza hukuku açısından riskleri ve karşı tarafın açıklarını listeler, süre ve usul kontrollerini yapar ve bilgi tabanındaki sonuçlanmış mahkeme kararlarına dayanan bir savunma taslağı hazırlar.
+
+## Özellikler
+
+- **Dosya yükleme:** PDF, Word (.docx) ve .txt, en fazla 20 MB. Taranmış (resim) PDF'ler için OCR henüz yok.
+- **Analiz (Claude API, `claude-opus-5-5`):** özet, olay çizelgesi, önem derecesine göre riskler ve açıklar, süre/usul kontrolü, eksik belgeler, düzenlenebilir savunma taslağı ve doğrulanması gereken noktalar. Model yalnızca bilgi tabanından verilen kararlara atıf yapabilir; karar numarası uydurması istemde yasaklanmıştır.
+- **Bilgi tabanı:** PostgreSQL tam metin araması (Türkçe sözlük). Kararlar ekranında avukatlar serbest metinle arama yapabilir.
+- **Hesaplar:** büro bazlı çok kullanıcılı yapı. Kayıt olan kişi büro yöneticisidir ve büroya avukat ekleyebilir; dosyalar ve abonelik büro içinde paylaşılır.
+- **Abonelik:** aylık ve yıllık plan, ücretsiz deneme hakkı (varsayılan 3 analiz). Ödeme yalnızca havale/EFT ile alınır; platform yöneticisi gelen ödemeyi onaylar.
+
+## Kurulum
+
+Gerekenler: Node.js 20+, PostgreSQL 14+.
+
+```bash
+npm install
+cp .env.example .env          # değerleri doldurun
+createdb hukuk                # veya mevcut bir veritabanı
+npm run db:migrate            # şemayı uygular
+npm run db:seed               # 14 örnek kararı yükler
+npm run dev                   # http://localhost:3000
+```
+
+`ANTHROPIC_API_KEY` boşsa uygulama **demo analiz** modunda çalışır: arayüz uçtan uca denenebilir ama çıktı gerçek bir hukuki değerlendirme değildir ve ekranda bu açıkça yazar.
+
+## Bilgi tabanına gerçek karar yükleme
+
+Örnek kararlar (`db/seed/ornek-kararlar.json`) **gerçek mahkeme kararı değildir**; her biri "ÖRNEK VERİ" olarak işaretlidir ve arayüzde rozetle gösterilir. Gerçek kaynağa bağlanmak için kaynağın çıktısını `src/lib/karar-sema.ts` içindeki biçime dönüştürüp içe aktarın:
+
+```bash
+npm run kararlar:import -- kararlar.jsonl   # .json (dizi) veya .jsonl
+```
+
+Aynı `kaynak` + `kaynak_id` ile tekrar yüklenen karar güncellenir, böylece içe aktarma düzenli aralıklarla tekrar çalıştırılabilir. Örnek veriyi kaldırmak için: `DELETE FROM karar WHERE ornek_veri;`
+
+## Havale/EFT ile ödeme
+
+1. `.env` içinde `BANKA_ALICI`, `BANKA_ADI`, `BANKA_IBAN` ve ödemeleri onaylayacak kişilerin e-postalarını `PLATFORM_YONETICILERI` (virgülle) olarak girin. Bu kişilerin de uygulamada hesabı olmalıdır.
+2. Büro yöneticisi Abonelik sayfasında plan ve fatura bilgilerini seçer; ekranda IBAN, tutar ve `DA-XXXXXX` biçiminde benzersiz bir ödeme kodu görünür.
+3. Havale açıklamasındaki kodu banka hesabınızda gördüğünüzde **Ödemeler** (`/yonetim`) ekranından onaylayın. Abonelik hemen başlar. Uymayan bir ödemeyi nedenini yazarak reddedebilirsiniz; büro bunu Abonelik sayfasında görür.
+4. Otomatik yenileme yoktur. Büro süre bitmeden yeni talep oluşturabilir; onaylanınca yeni dönem mevcut dönemin sonuna eklenir.
+
+Fiyatlar (`src/lib/odeme/planlar.ts`) yer tutucudur: aylık 1.490 TL, yıllık 14.900 TL (KDV dahil varsayıldı).
+
+## Testler
+
+```bash
+npm test          # metin çıkarma, alan tahmini, karar eşleme
+npm run typecheck
+```
+
+## İlk sürümün bilinen sınırları
+
+- Analiz, istekten sonra aynı Node sürecinde arka planda çalışır (`after()`); tek sunuculu kurulum içindir. Ölçeklenince bir iş kuyruğuna (ör. pg-boss) taşınmalı. Vercel gibi sunucusuz ortamlarda uzun analizler zaman aşımına uğrayabilir.
+- Havale onayı ve süre bitimi için e-posta bildirimi henüz yok; büro durumu Abonelik sayfasında görür.
+- Fatura kesimi (e-Arşiv/e-Fatura) otomatik değil; fatura bilgileri Ödemeler ekranında listelenir.
+- Şifre sıfırlama, e-posta doğrulama ve KVKK aydınlatma metni henüz yok.
+- Yüklenen dosyanın kendisi saklanmaz, yalnızca çıkarılan metin veritabanında tutulur.
+
+Bu yazılımın ürettiği çıktılar avukata yardımcı çalışma taslaklarıdır; hukuki görüş yerine geçmez.

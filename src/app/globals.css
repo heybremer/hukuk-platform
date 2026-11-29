@@ -1,0 +1,48 @@
+:root {
+  --bg: #f6f5f2; --kart: #ffffff; --metin: #1d2430; --soluk: #5d6675; --cizgi: #e3e1db;
+  --ana: #1f3a5f; --ana-acik: #e8eef6; --kirmizi: #b42318; --kirmizi-acik: #fdecea;
+  --turuncu: #b54708; --turuncu-acik: #fef4e6; --yesil: #067647; --yesil-acik: #e7f6ee;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--metin); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--ana); }
+.ust { background: var(--ana); color: #fff; }
+.ust .ic { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.ust a { color: #fff; text-decoration: none; opacity: .9; }
+.ust a:hover { opacity: 1; text-decoration: underline; }
+.logo { font-weight: 700; font-size: 18px; margin-right: auto; padding: 14px 0; }
+.ic { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+main.ic { padding-top: 28px; padding-bottom: 60px; }
+h1 { font-size: 26px; margin: 0 0 8px; } h2 { font-size: 20px; margin: 28px 0 12px; } h3 { font-size: 17px; margin: 0 0 6px; }
+.soluk { color: var(--soluk); }
+.kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+.dar { max-width: 440px; margin: 40px auto; }
+label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cfccc4; border-radius: 8px; font: inherit; background: #fff; }
+input[type=file] { padding: 18px; border-style: dashed; background: var(--ana-acik); cursor: pointer; }
+button, .dugme { display: inline-block; background: var(--ana); color: #fff; border: 0; border-radius: 8px; padding: 11px 20px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; margin-top: 16px; }
+button.ikincil, .dugme.ikincil { background: #fff; color: var(--ana); border: 1px solid var(--ana); }
+button:disabled { opacity: .6; cursor: wait; }
+.hata { background: var(--kirmizi-acik); color: var(--kirmizi); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+.bilgi { background: var(--ana-acik); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+.basari { background: var(--yesil-acik); color: var(--yesil); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+th { font-size: 13px; color: var(--soluk); font-weight: 600; }
+.rozet { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--ana-acik); color: var(--ana); white-space: nowrap; }
+.rozet.yuksek, .rozet.hata { background: var(--kirmizi-acik); color: var(--kirmizi); }
+.rozet.orta, .rozet.analiz_ediliyor { background: var(--turuncu-acik); color: var(--turuncu); }
+.rozet.dusuk, .rozet.tamamlandi { background: var(--yesil-acik); color: var(--yesil); }
+.bulgu { border-left: 4px solid var(--cizgi); padding: 4px 0 4px 14px; margin: 14px 0; }
+.bulgu.yuksek { border-color: var(--kirmizi); } .bulgu.orta { border-color: var(--turuncu); } .bulgu.dusuk { border-color: var(--yesil); }
+.izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.taslak { white-space: pre-wrap; font-family: Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.7; background: #fffef9; }
+.sekmeler { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.sekmeler a { padding: 6px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--cizgi); text-decoration: none; }
+.fiyat { font-size: 30px; font-weight: 700; }
+.kahraman { text-align: center; padding: 50px 0 30px; }
+.kahraman h1 { font-size: 34px; }
+.kahraman p { font-size: 18px; max-width: 640px; margin: 10px auto; }
+ul.sade { padding-left: 18px; } ul.sade li { margin: 4px 0; }
+@media (max-width: 600px) { .gizle-mobil { display: none; } h1 { font-size: 22px; } }
+@media print { .ust, .yazdirma-gizle { display: none !important; } .kart { border: 0; } }
