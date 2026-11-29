@@ -1,38 +1,74 @@
 import "server-only";
+import { randomInt } from "node:crypto";
 import { query, queryOne } from "../db";
 import { PLANLAR, type PlanKodu } from "./planlar";
-import { iyzicoBaslat, iyzicoSonucAl } from "./iyzico";
+
+/**
+ * Ödeme yalnızca havale/EFT ile alınır.
+ * Akış: avukat plan seçer -> sistem "bekliyor" durumunda bir talep ve benzersiz ödeme kodu oluşturur ->
+ * avukat bu kodu açıklamaya yazarak IBAN'a havale yapar -> platform yöneticisi /yonetim ekranında
+ * ödemeyi görünce onaylar -> abonelik dönemi başlar. Otomatik yenileme yoktur; dönem bitmeden
+ * yeni talep oluşturulur ve onaylanınca mevcut dönemin sonuna eklenir.
+ */
 
 export type FaturaBilgisi = {
-  ad: string;
-  soyad: string;
-  tckn: string;
-  telefon: string;
-  sehir: string;
+  unvan: string;
+  vergi_no: string;
+  vergi_dairesi: string;
   adres: string;
 };
-
-export type BaslatSonucu =
-  | { tur: "yonlendir"; url: string }
-  | { tur: "html"; html: string };
-
-export const SAGLAYICI = (process.env.PAYMENT_PROVIDER || "demo") as "demo" | "iyzico";
 
 export type Abonelik = {
   id: string;
   plan: PlanKodu;
-  durum: string;
-  saglayici: string;
+  tutar: number;
+  odeme_kodu: string;
+  durum: "bekliyor" | "aktif" | "reddedildi";
+  fatura: FaturaBilgisi;
+  donem_baslangic: string | null;
   donem_sonu: string | null;
+  aciklama: string | null;
+  olusturma: string;
 };
 
+const ALANLAR = `id, plan, tutar, odeme_kodu, durum, fatura, donem_baslangic, donem_sonu, aciklama, olusturma`;
+
+export function bankaBilgisi() {
+  return {
+    alici: process.env.BANKA_ALICI || "[Alıcı adı tanımlanmadı]",
+    banka: process.env.BANKA_ADI || "[Banka tanımlanmadı]",
+    iban: process.env.BANKA_IBAN || "[IBAN tanımlanmadı]",
+  };
+}
+
+/** Şu anda geçerli olan (onaylı ve dönemi içinde) abonelik. */
 export async function aktifAbonelik(buroId: string): Promise<Abonelik | null> {
   return queryOne<Abonelik>(
-    `SELECT id, plan, durum, saglayici, donem_sonu FROM abonelik
-      WHERE buro_id = $1 AND durum IN ('aktif', 'iptal') AND donem_sonu > now()
-      ORDER BY olusturma DESC LIMIT 1`,
+    `SELECT ${ALANLAR} FROM abonelik
+      WHERE buro_id = $1 AND durum = 'aktif' AND donem_baslangic <= now() AND donem_sonu > now()
+      ORDER BY donem_sonu DESC LIMIT 1`,
     [buroId],
   );
+}
+
+/** Erişimin sona ereceği en geç tarih (sıradaki onaylı dönemler dahil). */
+export async function erisimSonu(buroId: string): Promise<Date | null> {
+  const r = await queryOne<{ son: Date | null }>(
+    `SELECT max(donem_sonu) AS son FROM abonelik WHERE buro_id = $1 AND durum = 'aktif'`,
+    [buroId],
+  );
+  return r?.son ?? null;
+}
+
+export async function bekleyenTalep(buroId: string): Promise<Abonelik | null> {
+  return queryOne<Abonelik>(
+    `SELECT ${ALANLAR} FROM abonelik WHERE buro_id = $1 AND durum = 'bekliyor' ORDER BY olusturma DESC LIMIT 1`,
+    [buroId],
+  );
+}
+
+export async function abonelikGecmisi(buroId: string): Promise<Abonelik[]> {
+  return query<Abonelik>(`SELECT ${ALANLAR} FROM abonelik WHERE buro_id = $1 ORDER BY olusturma DESC LIMIT 20`, [buroId]);
 }
 
 export async function denemeHakki(buroId: string): Promise<{ kullanilan: number; toplam: number }> {
@@ -49,60 +85,86 @@ export async function analizIzni(buroId: string): Promise<{ izin: boolean; neden
   return { izin: false, neden: `Ücretsiz ${d.toplam} analiz hakkınız doldu. Devam etmek için abonelik başlatın.` };
 }
 
-function donemSonu(plan: PlanKodu) {
-  const d = new Date();
-  d.setMonth(d.getMonth() + PLANLAR[plan].donemAy);
-  return d;
+// Karışmaya açık karakterler (0/O, 1/I) çıkarıldı; havale açıklamasına elle yazılacak.
+const KOD_HARFLERI = "ABCDEFGHJKLMNPRSTUVYZ23456789";
+export function odemeKoduUret(): string {
+  let k = "";
+  for (let i = 0; i < 6; i++) k += KOD_HARFLERI[randomInt(KOD_HARFLERI.length)];
+  return `DA-${k}`;
 }
 
-export async function abonelikBaslat(params: {
+/** Havale talebi oluşturur; bekleyen bir talep varsa yenisi açılmaz, plan ve fatura bilgisi güncellenir. */
+export async function havaleTalebiOlustur(p: {
   buroId: string;
-  eposta: string;
+  kullaniciId: string;
   plan: PlanKodu;
   fatura: FaturaBilgisi;
-}): Promise<BaslatSonucu> {
-  const { buroId, plan } = params;
-  const ab = await queryOne<{ id: string }>(
-    `INSERT INTO abonelik (buro_id, plan, durum, saglayici) VALUES ($1, $2, 'bekliyor', $3) RETURNING id`,
-    [buroId, plan, SAGLAYICI],
-  );
-  if (!ab) throw new Error("Abonelik kaydı oluşturulamadı");
-
-  if (SAGLAYICI === "demo") {
-    await abonelikAktiflestir(ab.id, `demo-${ab.id}`, plan);
-    return { tur: "yonlendir", url: "/abonelik?durum=basarili" };
+}): Promise<Abonelik> {
+  const tutar = PLANLAR[p.plan].fiyat;
+  const mevcut = await bekleyenTalep(p.buroId);
+  if (mevcut) {
+    return (await queryOne<Abonelik>(
+      `UPDATE abonelik SET plan = $2, tutar = $3, fatura = $4 WHERE id = $1 RETURNING ${ALANLAR}`,
+      [mevcut.id, p.plan, tutar, p.fatura],
+    ))!;
   }
-
-  const { html, token } = await iyzicoBaslat({ ...params, abonelikId: ab.id });
-  await query(`UPDATE abonelik SET saglayici_ref = $2, guncelleme = now() WHERE id = $1`, [ab.id, `token:${token}`]);
-  return { tur: "html", html };
+  for (let deneme = 0; deneme < 5; deneme++) {
+    const r = await queryOne<Abonelik>(
+      `INSERT INTO abonelik (buro_id, talep_eden_id, plan, tutar, odeme_kodu, durum, fatura)
+       VALUES ($1, $2, $3, $4, $5, 'bekliyor', $6)
+       ON CONFLICT (odeme_kodu) DO NOTHING RETURNING ${ALANLAR}`,
+      [p.buroId, p.kullaniciId, p.plan, tutar, odemeKoduUret(), p.fatura],
+    );
+    if (r) return r;
+  }
+  throw new Error("Ödeme kodu üretilemedi");
 }
 
-async function abonelikAktiflestir(id: string, ref: string, plan: PlanKodu) {
+export async function talepIptal(buroId: string, id: string) {
+  await query(`DELETE FROM abonelik WHERE id = $1 AND buro_id = $2 AND durum = 'bekliyor'`, [id, buroId]);
+}
+
+// ---- Platform yöneticisi işlemleri ----
+
+export type YonetimTalebi = Abonelik & { buro_ad: string; talep_eden: string | null; talep_eden_eposta: string | null };
+
+export async function talepler(durum: "bekliyor" | "aktif" | "reddedildi", limit = 100): Promise<YonetimTalebi[]> {
+  return query<YonetimTalebi>(
+    `SELECT a.id, a.plan, a.tutar, a.odeme_kodu, a.durum, a.fatura, a.donem_baslangic, a.donem_sonu, a.aciklama,
+            a.olusturma, b.ad AS buro_ad, k.ad_soyad AS talep_eden, k.eposta AS talep_eden_eposta
+       FROM abonelik a JOIN buro b ON b.id = a.buro_id LEFT JOIN kullanici k ON k.id = a.talep_eden_id
+      WHERE a.durum = $1
+      ORDER BY ${durum === "bekliyor" ? "a.olusturma ASC" : "a.karar_tarihi DESC"} LIMIT $2`,
+    [durum, limit],
+  );
+}
+
+/**
+ * Havale görüldüğünde talebi onaylar. Dönem, büronun mevcut erişimi bitiyorsa onun sonundan,
+ * bitmiyorsa bugünden başlar; böylece erken yenileme ödenen süreyi kaybettirmez.
+ */
+export async function talebiOnayla(id: string, yoneticiEposta: string): Promise<boolean> {
+  const t = await queryOne<{ buro_id: string; plan: PlanKodu }>(
+    `SELECT buro_id, plan FROM abonelik WHERE id = $1 AND durum = 'bekliyor'`,
+    [id],
+  );
+  if (!t) return false;
+  const son = await erisimSonu(t.buro_id);
+  const baslangic = son && son > new Date() ? son : new Date();
+  const bitis = new Date(baslangic);
+  bitis.setMonth(bitis.getMonth() + PLANLAR[t.plan].donemAy);
   await query(
-    `UPDATE abonelik SET durum = 'aktif', saglayici_ref = $2, donem_sonu = $3, guncelleme = now() WHERE id = $1`,
-    [id, ref, donemSonu(plan)],
+    `UPDATE abonelik SET durum = 'aktif', donem_baslangic = $2, donem_sonu = $3, onaylayan = $4, karar_tarihi = now()
+      WHERE id = $1 AND durum = 'bekliyor'`,
+    [id, baslangic, bitis, yoneticiEposta],
   );
+  return true;
 }
 
-/** iyzico ödeme formundan dönüşte çağrılır. */
-export async function iyzicoDonus(token: string): Promise<boolean> {
-  const ab = await queryOne<{ id: string; plan: PlanKodu }>(
-    `SELECT id, plan FROM abonelik WHERE saglayici_ref = $1 AND durum = 'bekliyor'`,
-    [`token:${token}`],
+export async function talebiReddet(id: string, yoneticiEposta: string, neden: string) {
+  await query(
+    `UPDATE abonelik SET durum = 'reddedildi', aciklama = $3, onaylayan = $2, karar_tarihi = now()
+      WHERE id = $1 AND durum = 'bekliyor'`,
+    [id, yoneticiEposta, neden || null],
   );
-  if (!ab) return false;
-  const sonuc = await iyzicoSonucAl(token);
-  if (sonuc.basarili && sonuc.referans) {
-    await abonelikAktiflestir(ab.id, sonuc.referans, ab.plan);
-    return true;
-  }
-  await query(`UPDATE abonelik SET durum = 'odeme_hatasi', guncelleme = now() WHERE id = $1`, [ab.id]);
-  return false;
-}
-
-export async function abonelikIptal(buroId: string) {
-  // VARSAYIM: iyzico tarafında iptal için subscription.cancel çağrısı eklenmeli;
-  // ilk sürümde dönem sonuna kadar erişim korunur ve yenileme durdurulmuş sayılır.
-  await query(`UPDATE abonelik SET durum = 'iptal', guncelleme = now() WHERE buro_id = $1 AND durum = 'aktif'`, [buroId]);
 }

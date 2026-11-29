@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["pg", "mammoth", "unpdf", "iyzipay"],
+  serverExternalPackages: ["pg", "mammoth", "unpdf"],
   experimental: { serverActions: { bodySizeLimit: "25mb" } },
 };
 

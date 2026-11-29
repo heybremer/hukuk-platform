@@ -8,7 +8,7 @@ Türk avukatları için dava dosyası analiz platformu. Avukat dava dosyasını 
 - **Analiz (Claude API, `claude-opus-5-5`):** özet, olay çizelgesi, önem derecesine göre riskler ve açıklar, süre/usul kontrolü, eksik belgeler, düzenlenebilir savunma taslağı ve doğrulanması gereken noktalar. Model yalnızca bilgi tabanından verilen kararlara atıf yapabilir; karar numarası uydurması istemde yasaklanmıştır.
 - **Bilgi tabanı:** PostgreSQL tam metin araması (Türkçe sözlük). Kararlar ekranında avukatlar serbest metinle arama yapabilir.
 - **Hesaplar:** büro bazlı çok kullanıcılı yapı. Kayıt olan kişi büro yöneticisidir ve büroya avukat ekleyebilir; dosyalar ve abonelik büro içinde paylaşılır.
-- **Abonelik:** aylık ve yıllık plan, ücretsiz deneme hakkı (varsayılan 3 analiz). Ödeme sağlayıcısı olarak iyzico abonelik ödeme formu, geliştirme için `demo` sağlayıcı.
+- **Abonelik:** aylık ve yıllık plan, ücretsiz deneme hakkı (varsayılan 3 analiz). Ödeme yalnızca havale/EFT ile alınır; platform yöneticisi gelen ödemeyi onaylar.
 
 ## Kurulum
 
@@ -35,13 +35,14 @@ npm run kararlar:import -- kararlar.jsonl   # .json (dizi) veya .jsonl
 
 Aynı `kaynak` + `kaynak_id` ile tekrar yüklenen karar güncellenir, böylece içe aktarma düzenli aralıklarla tekrar çalıştırılabilir. Örnek veriyi kaldırmak için: `DELETE FROM karar WHERE ornek_veri;`
 
-## iyzico ile ödeme
+## Havale/EFT ile ödeme
 
-1. iyzico panelinde Abonelik ürününü açın, bir ürün ve iki fiyat planı (aylık, yıllık) oluşturun.
-2. `.env` içinde `PAYMENT_PROVIDER=iyzico`, `IYZICO_API_KEY`, `IYZICO_SECRET_KEY`, `IYZICO_PLAN_AYLIK`, `IYZICO_PLAN_YILLIK` ve `APP_URL` değerlerini girin. Test için `IYZICO_BASE_URL=https://sandbox-api.iyzipay.com`.
-3. Ödeme formu dönüşü `APP_URL/api/odeme/iyzico/donus` adresine gelir.
+1. `.env` içinde `BANKA_ALICI`, `BANKA_ADI`, `BANKA_IBAN` ve ödemeleri onaylayacak kişilerin e-postalarını `PLATFORM_YONETICILERI` (virgülle) olarak girin. Bu kişilerin de uygulamada hesabı olmalıdır.
+2. Büro yöneticisi Abonelik sayfasında plan ve fatura bilgilerini seçer; ekranda IBAN, tutar ve `DA-XXXXXX` biçiminde benzersiz bir ödeme kodu görünür.
+3. Havale açıklamasındaki kodu banka hesabınızda gördüğünüzde **Ödemeler** (`/yonetim`) ekranından onaylayın. Abonelik hemen başlar. Uymayan bir ödemeyi nedenini yazarak reddedebilirsiniz; büro bunu Abonelik sayfasında görür.
+4. Otomatik yenileme yoktur. Büro süre bitmeden yeni talep oluşturabilir; onaylanınca yeni dönem mevcut dönemin sonuna eklenir.
 
-Fiyatlar (`src/lib/odeme/planlar.ts`) yer tutucudur: aylık 1.490 TL, yıllık 14.900 TL.
+Fiyatlar (`src/lib/odeme/planlar.ts`) yer tutucudur: aylık 1.490 TL, yıllık 14.900 TL (KDV dahil varsayıldı).
 
 ## Testler
 
@@ -53,7 +54,8 @@ npm run typecheck
 ## İlk sürümün bilinen sınırları
 
 - Analiz, istekten sonra aynı Node sürecinde arka planda çalışır (`after()`); tek sunuculu kurulum içindir. Ölçeklenince bir iş kuyruğuna (ör. pg-boss) taşınmalı. Vercel gibi sunucusuz ortamlarda uzun analizler zaman aşımına uğrayabilir.
-- iyzico tarafında abonelik iptali ve yenileme bildirimleri (webhook) henüz bağlı değil; iptal yalnızca yerel kayıtta işaretlenir.
+- Havale onayı ve süre bitimi için e-posta bildirimi henüz yok; büro durumu Abonelik sayfasında görür.
+- Fatura kesimi (e-Arşiv/e-Fatura) otomatik değil; fatura bilgileri Ödemeler ekranında listelenir.
 - Şifre sıfırlama, e-posta doğrulama ve KVKK aydınlatma metni henüz yok.
 - Yüklenen dosyanın kendisi saklanmaz, yalnızca çıkarılan metin veritabanında tutulur.
 

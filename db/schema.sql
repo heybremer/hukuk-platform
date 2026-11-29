@@ -28,18 +28,26 @@ CREATE TABLE IF NOT EXISTS kullanici (
   olusturma     timestamptz NOT NULL DEFAULT now()
 );
 
+-- Abonelik talepleri. Ödeme yalnızca havale/EFT ile alınır: avukat plan seçer, kendisine
+-- IBAN ve benzersiz ödeme kodu gösterilir; platform yöneticisi ödemeyi hesapta görünce onaylar.
 CREATE TABLE IF NOT EXISTS abonelik (
   id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   buro_id          uuid NOT NULL REFERENCES buro(id) ON DELETE CASCADE,
+  talep_eden_id    uuid REFERENCES kullanici(id) ON DELETE SET NULL,
   plan             text NOT NULL CHECK (plan IN ('aylik', 'yillik')),
-  durum            text NOT NULL CHECK (durum IN ('bekliyor', 'aktif', 'iptal', 'sona_erdi', 'odeme_hatasi')),
-  saglayici        text NOT NULL,             -- 'demo' | 'iyzico'
-  saglayici_ref    text,                      -- sağlayıcıdaki abonelik referansı
+  tutar            integer NOT NULL,          -- TL, KDV dahil
+  odeme_kodu       text NOT NULL UNIQUE,      -- havale açıklamasına yazılacak kod
+  durum            text NOT NULL CHECK (durum IN ('bekliyor', 'aktif', 'reddedildi')),
+  fatura           jsonb NOT NULL,            -- unvan, vergi/TC no, vergi dairesi, adres
+  donem_baslangic  timestamptz,
   donem_sonu       timestamptz,
-  olusturma        timestamptz NOT NULL DEFAULT now(),
-  guncelleme       timestamptz NOT NULL DEFAULT now()
+  onaylayan        text,                      -- onaylayan/reddeden yöneticinin e-postası
+  karar_tarihi     timestamptz,
+  aciklama         text,                      -- red nedeni veya yönetici notu
+  olusturma        timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS abonelik_buro_idx ON abonelik (buro_id, olusturma DESC);
+CREATE INDEX IF NOT EXISTS abonelik_durum_idx ON abonelik (durum, olusturma);
 
 -- Bilgi tabanı: sonuçlanmış mahkeme kararları
 CREATE TABLE IF NOT EXISTS karar (

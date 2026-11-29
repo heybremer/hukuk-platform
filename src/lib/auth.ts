@@ -75,3 +75,13 @@ export async function girisGerekli(): Promise<Kullanici> {
   if (!k) redirect("/giris");
   return k;
 }
+
+/** Platform yöneticileri (havale onaylayan kişiler) PLATFORM_YONETICILERI ortam değişkeninde virgülle listelenir. */
+export function platformYoneticisiMi(k: Pick<Kullanici, "eposta"> | null): boolean {
+  if (!k) return false;
+  const liste = (process.env.PLATFORM_YONETICILERI ?? "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  return liste.includes(k.eposta.toLowerCase());
+}

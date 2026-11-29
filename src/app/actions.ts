@@ -5,9 +5,10 @@ import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { query, queryOne, pool } from "@/lib/db";
-import { girisGerekli, oturumAc, oturumKapat, sifreDogrula, sifreHashle } from "@/lib/auth";
+import { girisGerekli, oturumAc, oturumKapat, platformYoneticisiMi, sifreDogrula, sifreHashle } from "@/lib/auth";
 import { DosyaHatasi, metinCikar } from "@/lib/extract";
-import { analizIzni, abonelikIptal } from "@/lib/odeme";
+import { analizIzni, havaleTalebiOlustur, talebiOnayla, talebiReddet, talepIptal } from "@/lib/odeme";
+import { planGecerli } from "@/lib/odeme/planlar";
 import { analiziCalistir, davaGetir } from "@/lib/dava";
 
 export type FormDurumu = { hata?: string; basari?: string } | undefined;
@@ -127,9 +128,45 @@ export async function avukatEkle(_: FormDurumu, fd: FormData): Promise<FormDurum
   return { basari: `${r.data.ad_soyad} büronuza eklendi. Geçici şifreyi kendisiyle paylaşın.` };
 }
 
-export async function abonelikIptalEt() {
+const FaturaSema = z.object({
+  unvan: z.string().trim().min(2, "Fatura unvanı gerekli"),
+  vergi_no: z.string().trim().regex(/^\d{10,11}$/, "Vergi no 10, T.C. kimlik no 11 haneli olmalı"),
+  vergi_dairesi: z.string().trim().optional().default(""),
+  adres: z.string().trim().min(5, "Fatura adresi gerekli"),
+});
+
+export async function havaleTalebi(_: FormDurumu, fd: FormData): Promise<FormDurumu> {
+  const k = await girisGerekli();
+  if (k.rol !== "yonetici") return { hata: "Aboneliği büro yöneticisi başlatabilir." };
+  const plan = fd.get("plan");
+  if (!planGecerli(plan)) return { hata: "Lütfen bir plan seçin." };
+  const r = FaturaSema.safeParse(Object.fromEntries(fd));
+  if (!r.success) return { hata: r.error.issues[0].message };
+  await havaleTalebiOlustur({ buroId: k.buro_id, kullaniciId: k.id, plan, fatura: r.data });
+  redirect("/abonelik");
+}
+
+export async function talepIptalEt(id: string) {
   const k = await girisGerekli();
   if (k.rol !== "yonetici") return;
-  await abonelikIptal(k.buro_id);
+  await talepIptal(k.buro_id, id);
   revalidatePath("/abonelik");
+}
+
+async function platformYoneticisi() {
+  const k = await girisGerekli();
+  if (!platformYoneticisiMi(k)) throw new Error("Yetkisiz işlem");
+  return k;
+}
+
+export async function odemeOnayla(id: string) {
+  const k = await platformYoneticisi();
+  await talebiOnayla(id, k.eposta);
+  revalidatePath("/yonetim");
+}
+
+export async function odemeReddet(id: string, fd: FormData) {
+  const k = await platformYoneticisi();
+  await talebiReddet(id, k.eposta, String(fd.get("neden") ?? "").trim());
+  revalidatePath("/yonetim");
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
-import { mevcutKullanici } from "@/lib/auth";
+import { mevcutKullanici, platformYoneticisiMi } from "@/lib/auth";
 import { cikisYap } from "./actions";
 
 export const metadata: Metadata = {
@@ -23,6 +23,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/kararlar">Kararlar</Link>
                 <Link href="/abonelik">Abonelik</Link>
                 {k.rol === "yonetici" && <Link href="/buro">Büro</Link>}
+                {platformYoneticisiMi(k) && <Link href="/yonetim">Ödemeler</Link>}
                 <form action={cikisYap} style={{ margin: 0 }}>
                   <button className="ikincil" style={{ margin: 0, padding: "6px 12px" }}>Çıkış</button>
                 </form>

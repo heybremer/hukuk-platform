@@ -1,8 +1,8 @@
 // VARSAYIM: Fiyatlar yer tutucudur; gerçek fiyatlar belirlenince burada ve
-// iyzico panelindeki fiyat planlarında güncellenmelidir.
+// Tutarlar KDV dahil TL olarak kabul edilmiştir.
 export const PLANLAR = {
-  aylik: { ad: "Aylık", fiyat: 1490, donemAy: 1, aciklama: "Aylık faturalandırılır, istediğiniz zaman iptal edin." },
-  yillik: { ad: "Yıllık", fiyat: 14900, donemAy: 12, aciklama: "Yıllık faturalandırılır, iki ay ücretsiz." },
+  aylik: { ad: "Aylık", fiyat: 1490, donemAy: 1, aciklama: "Aylık havale ile ödenir, otomatik yenilenmez." },
+  yillik: { ad: "Yıllık", fiyat: 14900, donemAy: 12, aciklama: "Tek havale ile bir yıl, iki ay ücretsiz." },
 } as const;
 export type PlanKodu = keyof typeof PLANLAR;
 
