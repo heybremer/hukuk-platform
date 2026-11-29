@@ -14,6 +14,9 @@ CREATE TABLE IF NOT EXISTS buro (
   olusturma     timestamptz NOT NULL DEFAULT now()
 );
 
+-- Deneme hakkı büro düzeyinde sayılır; dava silinse de kullanılan hak geri gelmez.
+ALTER TABLE buro ADD COLUMN IF NOT EXISTS deneme_kullanilan integer NOT NULL DEFAULT 0;
+
 CREATE TABLE IF NOT EXISTS kullanici (
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   buro_id       uuid NOT NULL REFERENCES buro(id) ON DELETE CASCADE,

@@ -37,10 +37,7 @@ export async function aktifAbonelik(buroId: string): Promise<Abonelik | null> {
 
 export async function denemeHakki(buroId: string): Promise<{ kullanilan: number; toplam: number }> {
   const toplam = Number(process.env.TRIAL_ANALYSES ?? 3);
-  const r = await queryOne<{ n: string }>(
-    `SELECT count(*) AS n FROM analiz a JOIN dava d ON d.id = a.dava_id WHERE d.buro_id = $1`,
-    [buroId],
-  );
+  const r = await queryOne<{ n: number }>(`SELECT deneme_kullanilan AS n FROM buro WHERE id = $1`, [buroId]);
   return { kullanilan: Number(r?.n ?? 0), toplam };
 }
 

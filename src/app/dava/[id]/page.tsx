@@ -12,6 +12,9 @@ const ALAN: Record<string, string> = { is: "İş hukuku", ceza: "Ceza hukuku", d
 
 type Bulgu = AnalizSonucu["riskler"][number];
 
+/** Model "[K1]", "K1" veya "K1." döndürebilir; hepsini "K1" anahtarına indirger. */
+const kAnahtar = (s: string) => s.match(/K\d+/)?.[0] ?? s;
+
 function Bulgular({ liste, kararlar }: { liste: Bulgu[]; kararlar: Map<string, Karar> }) {
   if (liste.length === 0) return <p className="soluk">Tespit edilmedi.</p>;
   const sirali = [...liste].sort((a, b) => ["yuksek", "orta", "dusuk"].indexOf(a.seviye) - ["yuksek", "orta", "dusuk"].indexOf(b.seviye));
@@ -24,7 +27,7 @@ function Bulgular({ liste, kararlar }: { liste: Bulgu[]; kararlar: Map<string, K
           {b.oneri && <p style={{ margin: "4px 0" }}><strong>Öneri:</strong> {b.oneri}</p>}
           <p className="soluk" style={{ margin: "4px 0", fontSize: 14 }}>
             {b.dayanak && <>Dayanak: {b.dayanak}. </>}
-            {b.ilgili_kararlar.map((kid) => kararlar.get(kid)).filter(Boolean).map((k) => (
+            {b.ilgili_kararlar.map((kid) => kararlar.get(kAnahtar(kid))).filter(Boolean).map((k) => (
               <span key={k!.id}>İçtihat: {k!.mahkeme}, E. {k!.esas_no}, K. {k!.karar_no}. </span>
             ))}
           </p>
@@ -48,7 +51,7 @@ export default async function DavaSayfasi({ params }: { params: Promise<{ id: st
   const byId = new Map(kararListesi.map((x) => [x.id, x]));
   const kMap = new Map<string, Karar>();
   sira.forEach((kid, i) => byId.get(kid) && kMap.set(`K${i + 1}`, byId.get(kid)!));
-  const kullanilan = (sonuc?.kullanilan_kararlar ?? []).map((x) => kMap.get(x)).filter(Boolean) as Karar[];
+  const kullanilan = [...new Set((sonuc?.kullanilan_kararlar ?? []).map(kAnahtar))].map((x) => kMap.get(x)).filter(Boolean) as Karar[];
 
   return (
     <>

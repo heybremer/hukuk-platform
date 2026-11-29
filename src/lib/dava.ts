@@ -45,7 +45,10 @@ export async function sonAnaliz(davaId: string) {
  * (ör. pg-boss) taşınmalıdır.
  */
 export async function analiziCalistir(davaId: string) {
-  const dava = await queryOne<{ metin: string; taraf: string }>(`SELECT metin, taraf FROM dava WHERE id = $1`, [davaId]);
+  const dava = await queryOne<{ metin: string; taraf: string; buro_id: string }>(
+    `SELECT metin, taraf, buro_id FROM dava WHERE id = $1`,
+    [davaId],
+  );
   if (!dava) return;
   await query(`UPDATE dava SET durum = 'analiz_ediliyor', hata = NULL WHERE id = $1`, [davaId]);
   try {
@@ -60,6 +63,8 @@ export async function analiziCalistir(davaId: string) {
       [davaId, sonuc, cikti.model, kullanilan, cikti.giris_token, cikti.cikis_token],
     );
     await query(`UPDATE dava SET durum = 'tamamlandi' WHERE id = $1`, [davaId]);
+    // Deneme hakkı büro sayacında tutulur, dava silinince geri gelmez.
+    await query(`UPDATE buro SET deneme_kullanilan = deneme_kullanilan + 1 WHERE id = $1`, [dava.buro_id]);
   } catch (e) {
     console.error("Analiz hatası", davaId, e);
     const mesaj = e instanceof AnalizHatasi ? e.message : "Analiz sırasında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
