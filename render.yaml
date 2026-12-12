@@ -1,0 +1,44 @@
+# Render demo kurulumu (tek tıkla: Render > New > Blueprint)
+# Ücretsiz web servisi + ücretsiz PostgreSQL. Şema ve 14 örnek karar her açılışta
+# (tekrar çalıştırılabilir şekilde) uygulanır.
+services:
+  - type: web
+    name: dava-asistani-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm run db:migrate && npm run db:seed && npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dava-asistani-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      # Boş bırakılırsa demo analiz modu çalışır
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-opus-5-5
+      - key: BANKA_ALICI
+        value: "DEMO - gerçek ödeme yapmayın"
+      - key: BANKA_ADI
+        value: "Demo Bankası"
+      - key: BANKA_IBAN
+        value: "TR00 0000 0000 0000 0000 0000 00"
+      # Havale onaylayacak kişinin e-postası (kurulumda sorulur)
+      - key: PLATFORM_YONETICILERI
+        sync: false
+      - key: TRIAL_ANALYSES
+        value: "20"
+
+databases:
+  - name: dava-asistani-db
+    plan: free
+    region: frankfurt
+    databaseName: hukuk
+    user: hukuk

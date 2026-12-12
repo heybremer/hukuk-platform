@@ -60,3 +60,7 @@ npm run typecheck
 - Yüklenen dosyanın kendisi saklanmaz, yalnızca çıkarılan metin veritabanında tutulur.
 
 Bu yazılımın ürettiği çıktılar avukata yardımcı çalışma taslaklarıdır; hukuki görüş yerine geçmez.
+
+## Demo olarak yayınlama (Render, ücretsiz)
+
+Depodaki `render.yaml` ücretsiz bir web servisi ve ücretsiz PostgreSQL tanımlar. Render'da GitHub ile giriş yapıp **New > Blueprint** ile bu depoyu seçmek yeterlidir; şema ve örnek kararlar açılışta otomatik yüklenir. Kurulumda `PLATFORM_YONETICILERI` (havale onaylayacak e-posta) sorulur; `ANTHROPIC_API_KEY` boş bırakılırsa demo analiz modu çalışır. Ücretsiz planda servis 15 dakika boşta kalınca uyur (ilk açılış ~1 dakika sürer) ve ücretsiz veritabanı 30 gün sonra silinir.
