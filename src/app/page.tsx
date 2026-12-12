@@ -7,19 +7,39 @@ export default async function Anasayfa() {
   return (
     <>
       <section className="kahraman">
-        <h1>Dava dosyanızı yükleyin, gerisini birlikte okuyalım.</h1>
-        <p className="soluk">
-          İş hukuku ve ceza hukuku dosyalarınızı bir avukat gibi okur; riskleri ve karşı tarafın açıklarını
-          Yargıtay kararlarıyla birlikte listeler, savunma taslağınızı hazırlar.
-        </p>
-        <Link className="dugme" href="/kayit">Ücretsiz deneyin</Link>{" "}
-        <Link className="dugme ikincil" href="/giris">Giriş yapın</Link>
+        <div className="giris-metni">
+          <p className="alanlar">İş hukuku <span aria-hidden="true">/</span> Ceza hukuku</p>
+          <h1>Dava dosyanıza <em>yakından bakın.</em></h1>
+          <p className="ozet">Dosyanızdaki riskleri ve karşı tarafın zayıf noktalarını inceleyin. Yargıtay kararlarıyla desteklenen savunma taslağınızı hazırlayın.</p>
+          <div className="eylemler">
+            <Link className="dugme" href="/kayit">Ücretsiz deneyin <span aria-hidden="true">→</span></Link>
+            <a href="#isleyis">Nasıl çalışır?</a>
+          </div>
+        </div>
+        <figure className="ornek">
+          <figcaption>Örnek dosya analizi</figcaption>
+          <div className="rapor">
+            <span className="rapor-turu">İş hukuku</span>
+            <h2>Kıdem tazminatı</h2>
+            <dl>
+              <div><dt>İncelenen belge</dt><dd>Dava dilekçesi</dd></div>
+              <div><dt>Uyuşmazlık</dt><dd>Fesih nedeni</dd></div>
+            </dl>
+            <div className="bulgu orta">
+              <strong>Delil eksikliği</strong>
+              <p>Fesih bildirimindeki tarih ile hizmet dökümünü karşılaştırın.</p>
+            </div>
+          </div>
+        </figure>
       </section>
-      <div className="izgara">
-        <div className="kart"><h3>1. Yükleyin</h3><p className="soluk">PDF veya Word dava dosyanızı sürükleyip bırakın.</p></div>
-        <div className="kart"><h3>2. Riskleri görün</h3><p className="soluk">Süreler, deliller, usul hataları ve karşı tarafın zayıf noktaları önem sırasıyla.</p></div>
-        <div className="kart"><h3>3. Savunmayı alın</h3><p className="soluk">İlgili içtihatlara dayanan, düzenlenebilir dilekçe taslağı.</p></div>
-      </div>
+      <section id="isleyis" className="isleyis">
+        <h2>Dosyadan savunmaya</h2>
+        <ol>
+          <li><h3>Dosyanızı yükleyin</h3><p>PDF, Word veya metin dosyanızı ekleyip müvekkilinizin tarafını seçin.</p></li>
+          <li><h3>Riskleri inceleyin</h3><p>Süreleri, delil eksiklerini ve usule ilişkin bulguları önem sırasıyla görün.</p></li>
+          <li><h3>Taslağı düzenleyin</h3><p>İlgili içtihatlarla hazırlanan dilekçe taslağını dosyanıza göre uyarlayın.</p></li>
+        </ol>
+      </section>
     </>
   );
 }
