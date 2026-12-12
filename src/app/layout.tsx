@@ -16,7 +16,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <header className="ust">
           <div className="ic">
-            <Link href="/" className="logo">⚖ Dava Asistanı</Link>
+            <Link href="/" className="logo"><span className="amblem" aria-hidden="true">§</span> Dava Asistanı</Link>
+            <nav aria-label="Ana menü">
             {k ? (
               <>
                 <Link href="/panel">Dosyalarım</Link>
@@ -31,9 +32,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             ) : (
               <>
                 <Link href="/giris">Giriş</Link>
-                <Link href="/kayit">Ücretsiz dene</Link>
+                <Link className="kayit-link" href="/kayit">Ücretsiz dene</Link>
               </>
             )}
+            </nav>
           </div>
         </header>
         <main className="ic">{children}</main>
