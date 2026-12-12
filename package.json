@@ -8,9 +8,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "db:migrate": "tsx --env-file=.env scripts/migrate.ts",
-    "db:seed": "tsx --env-file=.env scripts/import-kararlar.ts db/seed/ornek-kararlar.json",
-    "kararlar:import": "tsx --env-file=.env scripts/import-kararlar.ts",
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/import-kararlar.ts db/seed/ornek-kararlar.json",
+    "kararlar:import": "tsx --env-file-if-exists=.env scripts/import-kararlar.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
@@ -33,5 +33,8 @@
     "@types/react-dom": "^19.3.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.9"
   }
 }
