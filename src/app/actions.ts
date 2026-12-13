@@ -66,25 +66,34 @@ export async function cikisYap() {
 
 export async function davaYukle(_: FormDurumu, fd: FormData): Promise<FormDurumu> {
   const k = await girisGerekli();
-  const dosya = fd.get("dosya");
+  const belgeler = fd.getAll("dosya").filter((f): f is File => f instanceof File);
+  const dosya = belgeler[0];
+  if (belgeler.length > 12 || belgeler.reduce((t,f)=>t+f.size,0)>20*1024*1024) return { hata:"En fazla 12 belge ve toplam 20 MB yükleyebilirsiniz." };
+  const kisi = String(fd.get("muvekkil") || "") || null;
+  if (kisi && (!z.uuid().safeParse(kisi).success || !await queryOne("SELECT id FROM muvekkil WHERE id=$1 AND buro_id=$2",[kisi,k.buro_id]))) return { hata:"Müvekkil bulunamadı." };
   if (!(dosya instanceof File) || dosya.size === 0) return { hata: "Lütfen bir dosya seçin." };
   const izin = await analizIzni(k.buro_id);
   if (!izin.izin) return { hata: izin.neden };
 
   let metin: string;
   try {
-    metin = await metinCikar(dosya.name, Buffer.from(await dosya.arrayBuffer()));
+    const parcalar = [];
+    for (const belge of belgeler) {
+      const icerik = await metinCikar(belge.name, Buffer.from(await belge.arrayBuffer()));
+      parcalar.push(`Belge ${parcalar.length+1} · ${belge.name}\n${icerik}`);
+    }
+    metin = parcalar.join("\n\n");
   } catch (e) {
     if (e instanceof DosyaHatasi) return { hata: e.message };
-    console.error(e);
+
     return { hata: "Dosya okunamadı. Dosyanın bozuk olmadığından emin olun." };
   }
   const baslik = String(fd.get("baslik") ?? "").trim() || dosya.name.replace(/\.[^.]+$/, "");
   const taraf = String(fd.get("taraf") ?? "belirtilmedi");
   const d = await queryOne<{ id: string }>(
-    `INSERT INTO dava (buro_id, kullanici_id, baslik, dosya_adi, metin, taraf, durum)
-     VALUES ($1,$2,$3,$4,$5,$6,'analiz_ediliyor') RETURNING id`,
-    [k.buro_id, k.id, baslik.slice(0, 200), dosya.name, metin, taraf],
+    `INSERT INTO dava (buro_id, kullanici_id, baslik, dosya_adi, metin, taraf, muvekkil_id, durum)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,'analiz_ediliyor') RETURNING id`,
+    [k.buro_id, k.id, baslik.slice(0, 200), belgeler.map(b=>b.name).join(", "), metin, taraf, kisi],
   );
   after(() => analiziCalistir(d!.id));
   redirect(`/dava/${d!.id}`);
@@ -96,7 +105,8 @@ export async function yenidenAnaliz(davaId: string) {
   if (!d || d.durum === "analiz_ediliyor") return;
   const izin = await analizIzni(k.buro_id);
   if (!izin.izin) redirect("/abonelik?durum=deneme_bitti");
-  await query(`UPDATE dava SET durum = 'analiz_ediliyor' WHERE id = $1`, [davaId]);
+  const baslat = await queryOne(`UPDATE dava SET durum='analiz_ediliyor' WHERE id=$1 AND buro_id=$2 AND durum<>'analiz_ediliyor' RETURNING id`,[davaId,k.buro_id]);
+  if (!baslat) return;
   after(() => analiziCalistir(davaId));
   revalidatePath(`/dava/${davaId}`);
 }

@@ -55,10 +55,16 @@ export default async function DavaSayfasi({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <p className="yazdirma-gizle"><Link href="/panel">← Dosyalar</Link></p>
+      <p className="yazdirma-gizle"><Link href="/dosyalar">← Dosyalar</Link></p>
       <h1>{dava.baslik}</h1>
       <p className="soluk">{dava.dosya_adi} · {dava.kullanici_ad} · {new Date(dava.olusturma).toLocaleString("tr-TR")}</p>
 
+      <div className="sekmeler yazdirma-gizle">
+        <Link href={"/asistan?dava="+id}>Dosyaya soru sor</Link>
+        <Link href={"/ajanda?dava="+id}>Takvime ekle</Link>
+        <Link href={"/dilekceler?dava="+id}>Dilekçeyi düzenle</Link>
+      </div>
+      <details className="kart yazdirma-gizle"><summary>Belge metnini göster</summary><p className="duz">{dava.metin}</p></details>
       {dava.durum === "analiz_ediliyor" && (
         <div className="bilgi">
           <Yenile />
@@ -129,7 +135,7 @@ export default async function DavaSayfasi({ params }: { params: Promise<{ id: st
                 <div key={x.id} style={{ marginBottom: 14 }}>
                   <strong>{x.mahkeme}</strong>, E. {x.esas_no}, K. {x.karar_no}, {x.karar_tarihi}
                   {x.ornek_veri && <span className="rozet orta" style={{ marginLeft: 6 }}>Örnek veri</span>}
-                  <div>{x.konu}</div>
+                  <div>{x.konu}</div>{x.kaynak_url && <a href={x.kaynak_url} target="_blank" rel="noreferrer">Kaynağı aç ↗</a>}
                   <div className="soluk" style={{ fontSize: 14 }}>{x.ozet}</div>
                 </div>
               ))}

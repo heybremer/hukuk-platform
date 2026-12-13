@@ -4,15 +4,15 @@ Türk avukatları için dava dosyası analiz platformu. Avukat dava dosyasını 
 
 ## Özellikler
 
-- **Dosya yükleme:** PDF, Word (.docx) ve .txt, en fazla 20 MB. Taranmış (resim) PDF'ler için OCR henüz yok.
-- **Analiz (Claude API, `claude-opus-5-5`):** özet, olay çizelgesi, önem derecesine göre riskler ve açıklar, süre/usul kontrolü, eksik belgeler, düzenlenebilir savunma taslağı ve doğrulanması gereken noktalar. Model yalnızca bilgi tabanından verilen kararlara atıf yapabilir; karar numarası uydurması istemde yasaklanmıştır.
+- **Dosya yükleme:** PDF, DOCX, TXT, UDF (content.xml), PNG ve JPEG. En fazla 12 belge, toplam 20 MB. PDF başına en fazla 10 taranmış sayfa için Türkçe OCR yerel çalışır. UDF imzası doğrulanmaz.
+- **Analiz (Claude API, `claude-sonnet-4-6`):** özet, olay çizelgesi, önem derecesine göre riskler ve açıklar, süre/usul kontrolü, eksik belgeler, düzenlenebilir savunma taslağı ve doğrulanması gereken noktalar. Model yalnızca bilgi tabanından verilen kararlara atıf yapabilir; karar numarası uydurması istemde yasaklanmıştır.
 - **Bilgi tabanı:** PostgreSQL tam metin araması (Türkçe sözlük). Kararlar ekranında avukatlar serbest metinle arama yapabilir.
 - **Hesaplar:** büro bazlı çok kullanıcılı yapı. Kayıt olan kişi büro yöneticisidir ve büroya avukat ekleyebilir; dosyalar ve abonelik büro içinde paylaşılır.
 - **Abonelik:** aylık ve yıllık plan, ücretsiz deneme hakkı (varsayılan 3 analiz). Ödeme yalnızca havale/EFT ile alınır; platform yöneticisi gelen ödemeyi onaylar.
 
 ## Kurulum
 
-Gerekenler: Node.js 20+, PostgreSQL 14+.
+Gerekenler: Node.js 22.9+, PostgreSQL 14+.
 
 ```bash
 npm install
@@ -20,10 +20,21 @@ cp .env.example .env          # değerleri doldurun
 createdb hukuk                # veya mevcut bir veritabanı
 npm run db:migrate            # şemayı uygular
 npm run db:seed               # 14 örnek kararı yükler
+npm run mevzuat:import -- --tbmm  # dört kanunun TBMM kabul metinleri
 npm run dev                   # http://localhost:3000
 ```
 
 `ANTHROPIC_API_KEY` boşsa uygulama **demo analiz** modunda çalışır: arayüz uçtan uca denenebilir ama çıktı gerçek bir hukuki değerlendirme değildir ve ekranda bu açıkça yazar.
+
+## Mevzuat, kararlar ve Claude
+
+Şema 30 kanun için bir katalog kurar. 5237, 5271, 4857 ve 5275 sayılı kanunların TBMM kabul metinlerini arşive yüklemek için yukarıdaki içe aktarma komutunu çalıştırın. Ağ erişimi kapalı sistemlerde aynı komutun sonuna yerel dizini ekleyin. Dosya adları met5237, met5271, met4857 ve met5275 olmalıdır.
+
+Yürürlük kaydı eklemek için denetlenen sürümü `npm run mevzuat:import -- surum.json` ile yükleyin. JSON alanları scripts/mevzuat.ts içindeki Surum şemasındadır. Tarihler ISO biçimindedir. Başlangıç (tarih) dahil, bitiş (bitis) hariç tutulur. kontrol alanı, sürümün doğrulandığı son gündür. Bir maddenin yürürlüğü değişirken önce mevcut sürümü bitiş tarihiyle yeniden yükleyin. TBMM kabul metinleri tarihli sorgulardan ve Claude girdisinden ayrı tutulur.
+
+Karar arşivine yalnızca yeniden yayımlama ve anonimleştirme kontrolleri tamamlanan belgeleri alın. Gerçek kararların görünmesi için aktarımda `dogrulandi: true`, `ornek_veri: false` ve HTTPS `kaynak_url` gerekir. Bu işaretin doğruluğunu içe aktaran kişi kontrol eder. Önceden yüklenmiş kayıtlar da kontrol sonrası aynı kaynak kimliğiyle yeniden aktarılmalıdır.
+
+Asistan seçilen dosyanın ilk 65.000 karakterini, doğrulanmış kararları ve kontrol tarihi uygun mevzuatı kullanır. Alıntıların kaynak içinde birebir bulunması kontrol edilir. Hukuki yorum kullanıcı incelemesine tabidir. Dosya analizi ve soru yanıtları için sunucuda ANTHROPIC_API_KEY kullanılır. Metinde telefon, IBAN, 11 haneli sayı ve e-posta desenleri maskelenir. Ad, adres ve serbest metindeki diğer kişisel veriler için yüklemeden önce inceleme gerekir. Dosya metni veritabanında saklanır.
 
 ## Bilgi tabanına gerçek karar yükleme
 

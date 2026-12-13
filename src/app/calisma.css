@@ -1,0 +1,509 @@
+.calisma {
+  --zemin: #f5f7f6;
+  --cizgi: #dce4e0;
+  --soluk: #5c6b65;
+  --ana: #155948;
+  --sabit: #155948;
+  --yan: 242px;
+  background: var(--zemin);
+  min-height: 100dvh;
+  color: var(--metin);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.calisma.gece {
+  color-scheme: dark;
+  --zemin: #10231f;
+  --kart: #18342e;
+  --metin: #f3f6f3;
+  --soluk: #c2d0ca;
+  --ana: #abe3c8;
+  --ana-acik: #284c41;
+  --cizgi: #39594f;
+  --kirmizi: #ffbfb6;
+  --kirmizi-acik: #5c2e29;
+  --turuncu: #ffd9a0;
+  --turuncu-acik: #503d2e;
+  --yesil: #b5f2d5;
+  --yesil-acik: #23523e;
+}
+.calisma aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--yan);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: #102f29;
+  color: white;
+  padding: 0 15px 20px;
+  overflow: auto;
+}
+.calisma .govde {
+  margin-left: var(--yan);
+}
+.calisma aside a,
+.calisma aside button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #d1e3dc;
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  background: transparent;
+}
+.calisma aside svg {
+  flex: none;
+  stroke-width: 1.65;
+}
+.calisma aside a[aria-current],
+.calisma aside a:hover {
+  background: #285045;
+  color: #fff;
+}
+.calisma aside a[aria-current] svg,
+.calisma .marka svg {
+  color: #edcd95;
+}
+.calisma aside hr {
+  border: none;
+  border-top: 1px solid #36534c;
+  margin: 14px 12px;
+}
+.calisma aside form {
+  margin-top: auto;
+}
+.calisma aside .marka {
+  min-height: 80px;
+  color: #fff;
+  font:
+    bold 22px Georgia,
+    serif;
+  letter-spacing: -0.6px;
+}
+.calisma aside nav {
+  padding: 10px 0;
+}
+.arac {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px clamp(18px, 3vw, 50px);
+  min-height: 76px;
+  background: var(--kart);
+  border-bottom: 1px solid var(--cizgi);
+}
+.arac form {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  color: var(--soluk);
+}
+.arac input {
+  border: 0;
+  background: transparent;
+  max-width: 480px;
+  padding: 8px;
+}
+.arac svg {
+  width: 19px;
+  flex: none;
+}
+.arac button {
+  margin: 0;
+  padding: 6px;
+  background: transparent;
+  color: var(--metin);
+}
+.arac .kimlik {
+  text-align: right;
+  line-height: 1.35;
+}
+.profil {
+  background: var(--ana-acik);
+  color: var(--ana);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  font-weight: 700;
+}
+.calisma main {
+  max-width: 1320px;
+  margin: auto;
+  padding: clamp(22px, 3vw, 50px);
+  padding-bottom: 80px;
+}
+.calisma h1 {
+  font:
+    500 clamp(1.75rem, 3vw, 2.45rem)/1.18 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 22px;
+}
+.calisma h2 {
+  font-weight: 600;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  margin: 22px 0 14px;
+}
+.calisma h2:first-child {
+  margin-top: 0;
+}
+.calisma .kart {
+  padding: 22px;
+  border-radius: 14px;
+  min-width: 0;
+  box-shadow: 0 3px 12px #0b312803;
+}
+.calisma :is(input, select, textarea, .taslak, .sekmeler a, button.ikincil, .dugme.ikincil) {
+  background: var(--kart);
+  border-color: var(--cizgi);
+  color: var(--metin);
+  min-width: 0;
+  max-width: 100%;
+}
+.calisma :is(input, select, textarea) {
+  font-weight: 400;
+  font-size: 15px;
+  margin-top: 6px;
+}
+.calisma :is(input, select, textarea):focus {
+  outline: 2px solid var(--ana);
+  outline-offset: 1px;
+}
+.calisma input[type="file"] {
+  padding: 24px;
+  background: var(--ana-acik);
+}
+.calisma input::file-selector-button {
+  background: var(--kart);
+  color: var(--metin);
+  padding: 10px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+}
+.calisma textarea {
+  resize: vertical;
+}
+.calisma :is(button, .dugme) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+.calisma main :is(button, .dugme):not(.ikincil) {
+  background: var(--sabit);
+}
+.calisma :is(.ustluk, .eylemler, .satir) :is(button, .dugme) {
+  margin-top: 0;
+}
+.calisma .mini {
+  padding: 9px;
+}
+.calisma small {
+  display: block;
+  color: var(--soluk);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.calisma main a:not(.dugme) {
+  text-decoration: none;
+  font-weight: 500;
+}
+.calisma main a:not(.dugme):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.calisma main summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.calisma details {
+  margin-block: 14px;
+}
+.calisma .satir,
+.ustluk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.calisma .satir {
+  padding-block: 15px;
+}
+.calisma .satir + .satir {
+  border-top: 1px solid var(--cizgi);
+}
+.calisma .satir svg {
+  flex: none;
+}
+.calisma .satir > div {
+  flex: 1;
+}
+.calisma .ustluk {
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.calisma .ustluk :is(h1, h2) {
+  margin: 0;
+}
+.calisma .ustluk a:not(.dugme) {
+  font-size: 0.88rem;
+}
+.calisma .ustluk small {
+  margin-bottom: 7px;
+}
+.iki,
+.sayilar,
+.kisa {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  align-items: start;
+}
+.iki > * {
+  min-width: 0;
+}
+.sayilar {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 22px;
+  align-items: stretch;
+}
+.calisma .sayilar .kart,
+.calisma .kisa .kart,
+.calisma .kitaplar .kart {
+  margin: 0;
+}
+.calisma .sayilar a.kart {
+  color: var(--soluk);
+  font-size: 0.88rem;
+}
+.sayilar svg {
+  float: right;
+  color: var(--ana);
+  margin-top: 6px;
+}
+.sayilar b {
+  display: block;
+  font-size: 1.9rem;
+  color: var(--metin);
+  font-weight: 600;
+  line-height: 1.18;
+  margin-bottom: 8px;
+}
+.sayilar a:last-child svg,
+.calisma .gec {
+  color: var(--turuncu);
+}
+.calisma a.kart:hover,
+.calisma .kitaplar .kart:hover {
+  border-color: var(--ana);
+  text-decoration: none !important;
+}
+.kisa {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.calisma .kisa a.kart {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+}
+.bos {
+  text-align: center;
+  padding: 42px 5px;
+  color: var(--soluk);
+}
+.bos h3 {
+  margin-top: 8px;
+  color: var(--metin);
+}
+.bos p {
+  margin: 5px 0 12px;
+}
+.calisma .paket {
+  background: var(--ana-acik);
+}
+.paket p {
+  margin: 4px 0 12px;
+}
+.takvim {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.takvim a {
+  padding: 12px 0;
+  border-radius: 8px;
+  position: relative;
+}
+.takvim .secili,
+.takvim a:hover {
+  background: var(--ana-acik);
+}
+.takvim .dolu:after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b6853c;
+  left: 50%;
+  bottom: 4px;
+}
+.calisma .arama {
+  align-items: end;
+  padding: 18px;
+  flex-wrap: wrap;
+}
+.calisma .arama label {
+  flex: 1;
+  min-width: min(190px, 100%);
+  margin: 0;
+}
+.calisma .arama label:first-child {
+  flex: 2;
+}
+.calisma .kitaplar {
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+.calisma .kitaplar .satir {
+  padding: 20px;
+}
+.calisma .kitaplar a {
+  display: block;
+  flex: 1;
+}
+.calisma .kitaplar small {
+  margin-bottom: 8px;
+}
+.duz {
+  white-space: pre-wrap;
+}
+.calisma .taslak {
+  font-family: Georgia, serif;
+  line-height: 1.8;
+  font-size: 17px;
+}
+.calisma .baski,
+.calisma .cep,
+.perde {
+  display: none;
+}
+@media (min-width: 901px) {
+  .daralt {
+    --yan: 78px;
+  }
+  .daralt aside span {
+    display: none;
+  }
+  .daralt aside a {
+    justify-content: center;
+  }
+}
+@media (max-width: 1100px) {
+  .sayilar {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .iki {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .calisma .govde {
+    margin: 0;
+  }
+  .calisma aside,
+  .calisma .masa,
+  .kimlik {
+    display: none;
+  }
+  .calisma.acik aside {
+    display: flex;
+  }
+  .calisma .cep {
+    display: inline-flex;
+  }
+  .acik .perde {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a1e1a88;
+    z-index: 9;
+    margin: 0;
+    border-radius: 0;
+  }
+  .arac {
+    min-height: 62px;
+    gap: 8px;
+    padding: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .calisma main {
+    padding: 22px 14px 60px;
+  }
+  .calisma .kart,
+  .calisma .kisa a.kart {
+    padding: 14px;
+  }
+  .calisma .kisa a.kart {
+    font-size: 0.86rem;
+  }
+  .calisma .eylemler {
+    gap: 10px;
+  }
+  .calisma input[type="file"] {
+    padding: 12px;
+  }
+  .calisma .izgara {
+    gap: 8px;
+  }
+  .calisma .arac input {
+    font-size: 14px;
+  }
+  .calisma .satir {
+    gap: 9px;
+  }
+}
+@media print {
+  .calisma aside,
+  .arac,
+  .calisma button,
+  .calisma .dugme,
+  .calisma .perde {
+    display: none !important;
+  }
+  .calisma .govde,
+  .calisma main {
+    margin: 0;
+    padding: 0;
+  }
+  .calisma .baski,
+  .calisma .iki {
+    display: block;
+  }
+  .calisma,
+  .calisma .kart,
+  .calisma .taslak {
+    background: white;
+    color: black;
+    box-shadow: none;
+  }
+}

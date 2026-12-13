@@ -23,7 +23,7 @@ services:
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: ANTHROPIC_MODEL
-        value: claude-opus-5-5
+        value: claude-sonnet-4-6
       - key: BANKA_ALICI
         value: "DEMO - gerçek ödeme yapmayın"
       - key: BANKA_ADI
