@@ -1,3 +1,4 @@
+import { planBilgisi } from "@/lib/odeme/planlar";
 import Link from "next/link";
 import {
   CalendarDays,
@@ -13,7 +14,7 @@ import {
 } from "lucide-react";
 import { girisGerekli } from "@/lib/auth";
 import { queryOne } from "@/lib/db";
-import { aktifAbonelik, denemeHakki } from "@/lib/odeme";
+import { kalanHak, aktifAbonelik, denemeHakki } from "@/lib/odeme";
 import { davaListesi } from "@/lib/dava";
 import { ajanda, saat } from "@/lib/ofis";
 import { Ajanda } from "@/components/Ajanda";
@@ -117,7 +118,14 @@ export default async function Panel() {
             </Link>
           </div>
           <div className="kart paket">
-            <h3>{plan ? "Aktif abonelik" : "Deneme paketi"}</h3>
+            <h3>{plan ? planBilgisi(plan.plan).ad : "Deneme paketi"}</h3>
+            {plan && (
+              <p>
+                {kalanHak(plan) === null
+                  ? "Sınırsız analiz"
+                  : kalanHak(plan) + " / " + planBilgisi(plan.plan).hak + " analiz hakkı kaldı"}
+              </p>
+            )}
             {!plan && (
               <p>
                 {Math.max(0, hak.toplam - hak.kullanilan)} / {hak.toplam} analiz hakkı kaldı

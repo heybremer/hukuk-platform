@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { girisGerekli, platformYoneticisiMi } from "@/lib/auth";
 import { talepler, type YonetimTalebi } from "@/lib/odeme";
-import { PLANLAR, tl } from "@/lib/odeme/planlar";
+import { planBilgisi, tl } from "@/lib/odeme/planlar";
 import { odemeOnayla, odemeReddet } from "../actions";
 
 const tarih = (d: string | null) => (d ? new Date(d).toLocaleDateString("tr-TR") : "-");
@@ -11,7 +11,7 @@ function Satir({ t, islem }: { t: YonetimTalebi; islem: boolean }) {
     <tr>
       <td><strong style={{ fontFamily: "monospace" }}>{t.odeme_kodu}</strong><div className="soluk" style={{ fontSize: 13 }}>{tarih(t.olusturma)}</div></td>
       <td>{t.buro_ad}<div className="soluk" style={{ fontSize: 13 }}>{t.talep_eden} · {t.talep_eden_eposta}</div></td>
-      <td>{PLANLAR[t.plan].ad}<div><strong>{tl(t.tutar)}</strong></div></td>
+      <td>{planBilgisi(t.plan).ad}<div><strong>{tl(t.tutar)}</strong></div></td>
       <td style={{ fontSize: 13 }}>{t.fatura.unvan}<br />{t.fatura.vergi_no} {t.fatura.vergi_dairesi}<br />{t.fatura.adres}</td>
       <td>
         {islem ? (

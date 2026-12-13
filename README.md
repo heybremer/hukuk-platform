@@ -53,7 +53,7 @@ Aynı `kaynak` + `kaynak_id` ile tekrar yüklenen karar güncellenir, böylece i
 3. Havale açıklamasındaki kodu banka hesabınızda gördüğünüzde **Ödemeler** (`/yonetim`) ekranından onaylayın. Abonelik hemen başlar. Uymayan bir ödemeyi nedenini yazarak reddedebilirsiniz; büro bunu Abonelik sayfasında görür.
 4. Otomatik yenileme yoktur. Büro süre bitmeden yeni talep oluşturabilir; onaylanınca yeni dönem mevcut dönemin sonuna eklenir.
 
-Fiyatlar (`src/lib/odeme/planlar.ts`) yer tutucudur: aylık 1.490 TL, yıllık 14.900 TL (KDV dahil varsayıldı).
+Fiyatlandırma sayfası ve havale formu aynı paket tanımlarını kullanır (`src/lib/odeme/planlar.ts`). Aylık Bireysel 990 TL (20 hak), Profesyonel 1.990 TL (50 hak), Büro 3.990 TL (120 hak) olarak yapılandırılmıştır. KDV dahildir. Yıllık ödemede 10 aylık ücretle 12 aylık hak dönem başında tanımlanır. Her başarılı dosya analizi ve asistan yanıtı büro havuzundan bir hak düşürür. Önceden oluşturulan aylık ve yıllık aboneliklerin sınırsız erişimi sürer. Yeni sürümden önce `npm run db:migrate` çalıştırın.
 
 ## Testler
 

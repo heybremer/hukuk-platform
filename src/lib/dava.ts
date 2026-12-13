@@ -1,5 +1,6 @@
 import { z } from "zod";
 import "server-only";
+import { analizKaydet, HakTukendi } from "./odeme";
 import { query, queryOne } from "./db";
 import { alanTahmin, ilgiliKararlar } from "./kb";
 import { AnalizHatasi, davaAnalizEt, kimlikleriCoz, type AnalizSonucu } from "./analiz";
@@ -58,20 +59,20 @@ export async function analiziCalistir(davaId: string) {
     const kullanilan = kimlikleriCoz(cikti.sonuc, kararlar);
     // [K#] kimliklerinin sırası, görüntülemede karar bilgisine geri çevirmek için saklanır.
     const sonuc = { ...cikti.sonuc, kullanilan_kararlar: kararlar.flatMap((k,i)=>kullanilan.includes(k.id)?["K"+(i+1)]:[]), _karar_sirasi: kararlar.map((k) => k.id) };
-    await query(
-      `WITH kayit AS (
-        UPDATE dava SET durum='tamamlandi' WHERE id=$1 AND durum='analiz_ediliyor' RETURNING id,buro_id
-      ), eklenen AS (
+    await analizKaydet(dava.buro_id,async db=>{
+      const kayit=await db.query(
+        `WITH tamamlanan AS (
+          UPDATE dava SET durum='tamamlandi' WHERE id=$1 AND durum='analiz_ediliyor' RETURNING id
+        )
         INSERT INTO analiz(dava_id,sonuc,model,kullanilan_kararlar,giris_token,cikis_token)
-        SELECT id,$2,$3,$4,$5,$6 FROM kayit RETURNING dava_id
-      )
-      UPDATE buro SET deneme_kullanilan=deneme_kullanilan+1
-      FROM kayit JOIN eklenen ON kayit.id=eklenen.dava_id WHERE buro.id=kayit.buro_id`,
-      [davaId,sonuc,cikti.model,kullanilan,cikti.giris_token,cikti.cikis_token]
-    );
+        SELECT id,$2,$3,$4,$5,$6 FROM tamamlanan`,
+        [davaId,sonuc,cikti.model,kullanilan,cikti.giris_token,cikti.cikis_token]
+      );
+      if(!kayit.rowCount) throw new Error("Dosya artık işlemde değil.");
+    });
   } catch (e) {
     console.error("Analiz hatası", davaId);
-    const mesaj = e instanceof AnalizHatasi ? e.message : "Analiz sırasında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
+    const mesaj = e instanceof AnalizHatasi || e instanceof HakTukendi ? e.message : "Analiz sırasında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
     await query(`UPDATE dava SET durum = 'hata', hata = $2 WHERE id = $1`, [davaId, mesaj]);
   }
 }

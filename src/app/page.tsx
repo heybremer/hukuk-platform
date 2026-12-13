@@ -13,7 +13,7 @@ export default async function Anasayfa() {
           <p className="ozet">Dosyanızdaki riskleri ve karşı tarafın zayıf noktalarını inceleyin. İlgili kanunları araştırın ve savunma taslağınızı hazırlayın.</p>
           <div className="eylemler">
             <Link className="dugme" href="/kayit">Ücretsiz deneyin <span aria-hidden="true">→</span></Link>
-            <a href="#isleyis">Nasıl çalışır?</a>
+            <Link href="/fiyatlandirma">Planlar ve hizmetler</Link>
           </div>
         </div>
         <figure className="ornek">

@@ -10,7 +10,7 @@ import { ilgiliKararlar, anahtarKelimeler } from "@/lib/kb";
 import { davaGetir } from "@/lib/dava";
 import { MODEL } from "@/lib/analiz";
 import { kaynaklariDogrula, maskele, type Belge } from "@/lib/kaynak";
-import { analizIzni } from "@/lib/odeme";
+import { analizIzni, analizKaydet, HakTukendi } from "@/lib/odeme";
 import type { FormDurumu } from "../actions";
 
 const Yanit = z.object({
@@ -68,13 +68,17 @@ export async function sor(_: FormDurumu, fd: FormData) {
     if (!metin || yanit.stop_reason !== "end_turn") return { hata: "Yanıt tamamlanamadı." };
     const sonuc = Yanit.parse(JSON.parse(metin.text));
     const kaynaklar = kaynaklariDogrula(belgeler, sonuc.atiflar);
-    await query(
-      `WITH eklenen AS (
-      INSERT INTO soru(kullanici_id,dava_id,soru,cevap,kaynaklar) VALUES($1,$2,$3,$4,$5) RETURNING id)
-      UPDATE buro SET deneme_kullanilan=deneme_kullanilan+1 WHERE id=$6 AND EXISTS(SELECT FROM eklenen)`,
-      [k.id, id || null, soru, sonuc.cevap, JSON.stringify(kaynaklar), k.buro_id],
-    );
-  } catch {
+    await analizKaydet(k.buro_id, async (db) => {
+      await db.query("INSERT INTO soru(kullanici_id,dava_id,soru,cevap,kaynaklar) VALUES($1,$2,$3,$4,$5)", [
+        k.id,
+        id || null,
+        soru,
+        sonuc.cevap,
+        JSON.stringify(kaynaklar),
+      ]);
+    });
+  } catch (error) {
+    if (error instanceof HakTukendi) return { hata: error.message };
     return { hata: "Claude yanıtı alınamadı veya alıntılar kaynakta doğrulanamadı. Analiz hakkı kullanılmadı." };
   }
   revalidatePath("/asistan");
