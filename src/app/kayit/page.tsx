@@ -1,13 +1,25 @@
+import { denemeLimiti, planBilgisi, planGecerli, tl } from "@/lib/odeme/planlar";
 import Link from "next/link";
 import { kayitOl } from "../actions";
 import { DurumluForm, Gonder } from "@/components/Formlar";
 
-export default function Kayit() {
+export default async function Kayit({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
+  const { plan } = await searchParams;
+  const secim = planGecerli(plan) ? plan : null;
+  const ek = secim ? "?plan=" + secim : "";
   return (
     <div className="kart dar">
       <h1>Hesap oluşturun</h1>
-      <p className="soluk">İlk {process.env.TRIAL_ANALYSES ?? 3} dosya analizi ücretsizdir.</p>
+      {!secim && <p className="soluk">Büronuza {denemeLimiti()} ücretsiz analiz hakkı tanımlanır.</p>}
+      {secim && (
+        <p className="bilgi">
+          {planBilgisi(secim).ad} · {tl(planBilgisi(secim).fiyat)}
+          <br />
+          <Link href="/fiyatlandirma">Planı değiştir</Link>
+        </p>
+      )}
       <DurumluForm action={kayitOl}>
+        {secim && <input type="hidden" name="plan" value={secim} />}
         <label htmlFor="ad_soyad">Ad soyad</label>
         <input id="ad_soyad" name="ad_soyad" required />
         <label htmlFor="buro">Büro adı</label>
@@ -20,7 +32,9 @@ export default function Kayit() {
         <input id="sifre" name="sifre" type="password" required minLength={8} autoComplete="new-password" />
         <Gonder>Hesap oluştur</Gonder>
       </DurumluForm>
-      <p className="soluk">Zaten hesabınız var mı? <Link href="/giris">Giriş yapın</Link></p>
+      <p className="soluk">
+        Zaten hesabınız var mı? <Link href={"/giris" + ek}>Giriş yapın</Link>
+      </p>
     </div>
   );
 }

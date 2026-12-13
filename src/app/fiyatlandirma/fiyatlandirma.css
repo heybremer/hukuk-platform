@@ -1,0 +1,279 @@
+.tarife {
+  --orman: #143f35;
+  --vurgu: #edce91;
+  max-width: 1084px;
+  margin: 0 auto;
+  padding: 24px 0;
+  line-height: 1.5;
+}
+.tarife header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.tarife header h1 {
+  font:
+    400 clamp(2.4rem, 4.6vw, 4.1rem)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.tarife header em {
+  color: var(--ana);
+}
+.tarife p {
+  color: var(--soluk);
+  margin: 12px 0 0;
+}
+.tarife .sureSecimi {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto 30px;
+  border: 1px solid var(--cizgi);
+  border-radius: 30px;
+  background: var(--kart);
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+}
+.tarife .sureSecimi button,
+.calisma main .tarife .sureSecimi button:not(.ikincil) {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--metin);
+  font-size: 0.9rem;
+  padding: 9px 19px;
+}
+.tarife .sureSecimi button[aria-pressed="true"],
+.calisma main .tarife .sureSecimi button[aria-pressed="true"]:not(.ikincil) {
+  background: var(--orman);
+  color: white;
+}
+.sureSecimi span {
+  color: #225143;
+  background: #e6eee7;
+  border-radius: 16px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+}
+.tarife .planlar,
+.tarife .hizmetler {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.planlar article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--kart);
+  padding: clamp(20px, 2vw, 30px);
+  border: 1px solid var(--cizgi);
+  border-radius: 16px;
+}
+.tarife .planlar h2 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font:
+    400 1.72rem Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.planlar h2 svg,
+.planlar li svg {
+  color: var(--ana);
+  flex: none;
+}
+.planlar p,
+.planlar li,
+.planlar small {
+  font-size: 0.9rem;
+}
+.planlar p {
+  min-height: 3em;
+  margin: 10px 0 22px;
+}
+.planlar .tutar {
+  margin-top: auto;
+  line-height: 1.15;
+  color: var(--soluk);
+}
+.tutar strong {
+  font-size: clamp(2rem, 3vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: var(--metin);
+  font-variant-numeric: tabular-nums;
+}
+.tarife .planlar small {
+  color: var(--ana);
+  margin-top: 6px;
+  font-size: 0.82rem;
+}
+.planlar ul {
+  list-style: none;
+  padding: 20px 0 0;
+  margin: 22px 0 26px;
+  border-top: 1px solid var(--cizgi);
+  display: grid;
+  gap: 10px;
+}
+.planlar li,
+.planlar a,
+.denemeSeridi a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.planlar li svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+.planlar a {
+  border-radius: 8px;
+  border: 1px solid var(--ana);
+  padding: 11px;
+  justify-content: center;
+  font-weight: 600;
+  text-decoration: none;
+}
+.planlar a:hover {
+  background: var(--ana-acik);
+}
+.planlar .onerilen {
+  background: var(--orman);
+  border-color: var(--orman);
+  color: #fff;
+  --ana: var(--vurgu);
+  --metin: white;
+  --soluk: #d1e1da;
+  --cizgi: #ffffff36;
+  box-shadow: 0 12px 26px #153e3215;
+}
+.planlar .onerilen a {
+  background: var(--vurgu);
+  color: #183c31;
+}
+.planlar .onerilen a:hover {
+  background: #f6dbab;
+}
+.tarife p.vergi {
+  font-size: 0.84rem;
+  text-align: center;
+  margin: 20px 0;
+}
+.denemeSeridi {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--ana-acik);
+  padding: 18px 24px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+.denemeSeridi a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.tarife .demoAciklama {
+  text-align: center;
+  font-size: 0.86rem;
+}
+.tarife section > h2 {
+  font:
+    400 clamp(1.9rem, 3.6vw, 2.7rem) Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 55px 0 28px;
+}
+.hizmetler article {
+  border-top: 1px solid var(--cizgi);
+  padding: 23px 12px 14px 0;
+}
+.hizmetler h3 {
+  font-weight: 600;
+  margin: 10px 0 4px;
+}
+.hizmetler svg {
+  color: var(--ana);
+}
+.hizmetler p,
+.tarife details p {
+  margin: 6px 0 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+.tarife .sorular {
+  margin-bottom: 38px;
+}
+.tarife .sorular details {
+  border-top: 1px solid var(--cizgi);
+  padding: 16px 0;
+  margin: 0;
+}
+.sorular summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.sorular details p {
+  max-width: 84ch;
+}
+@media (max-width: 900px) {
+  .tarife .planlar {
+    gap: 10px;
+  }
+  .planlar article {
+    padding: 16px;
+  }
+  .tarife .planlar h2 {
+    font-size: 1.48rem;
+  }
+  .tarife .hizmetler {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 901px) and (max-width: 1050px) {
+  .calisma .tarife .planlar {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .tarife {
+    padding: 8px 0;
+  }
+  .tarife .planlar,
+  .tarife .hizmetler {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .planlar article {
+    padding: 22px;
+  }
+  .planlar p {
+    min-height: 0;
+    margin-bottom: 18px;
+  }
+  .planlar ul {
+    gap: 7px;
+    margin: 16px 0;
+    padding-top: 16px;
+  }
+  .tarife .sureSecimi button,
+  .calisma main .tarife .sureSecimi button:not(.ikincil) {
+    padding: 9px 12px;
+  }
+  .tarife section > h2 {
+    margin: 38px 0 18px;
+  }
+  .hizmetler article {
+    padding: 16px 0 0;
+  }
+}

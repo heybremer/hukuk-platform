@@ -507,3 +507,7 @@
     box-shadow: none;
   }
 }
+
+.calisma .planSec { cursor:pointer; padding:16px; }
+.calisma .planSec:has(:checked) { border-color:var(--ana); background:var(--ana-acik); }
+.calisma .planSec input { width:auto; accent-color:var(--ana); margin:0 8px 0 0; }

@@ -35,6 +35,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   Dava Asistanı
                 </Link>
                 <nav aria-label="Ana menü">
+                  <Link href="/fiyatlandirma">Fiyatlandırma</Link>
                   <Link href="/giris">Giriş</Link>
                   <Link className="kayit-link" href="/kayit">
                     Ücretsiz dene

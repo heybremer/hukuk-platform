@@ -47,7 +47,8 @@ export async function kayitOl(_: FormDurumu, fd: FormData): Promise<FormDurumu> 
     client.release();
   }
   await oturumAc(id);
-  redirect("/panel");
+  const plan = fd.get("plan");
+  redirect(planGecerli(plan) ? "/abonelik?plan=" + plan : "/panel");
 }
 
 export async function girisYap(_: FormDurumu, fd: FormData): Promise<FormDurumu> {
@@ -56,7 +57,8 @@ export async function girisYap(_: FormDurumu, fd: FormData): Promise<FormDurumu>
   const k = await queryOne<{ id: string; sifre_hash: string }>(`SELECT id, sifre_hash FROM kullanici WHERE eposta = $1`, [eposta]);
   if (!k || !(await sifreDogrula(sifre, k.sifre_hash))) return { hata: "E-posta veya şifre hatalı." };
   await oturumAc(k.id);
-  redirect("/panel");
+  const plan = fd.get("plan");
+  redirect(planGecerli(plan) ? "/abonelik?plan=" + plan : "/panel");
 }
 
 export async function cikisYap() {
@@ -104,7 +106,7 @@ export async function yenidenAnaliz(davaId: string) {
   const d = await davaGetir(k.buro_id, davaId);
   if (!d || d.durum === "analiz_ediliyor") return;
   const izin = await analizIzni(k.buro_id);
-  if (!izin.izin) redirect("/abonelik?durum=deneme_bitti");
+  if (!izin.izin) redirect("/abonelik?durum=hak_bitti");
   const baslat = await queryOne(`UPDATE dava SET durum='analiz_ediliyor' WHERE id=$1 AND buro_id=$2 AND durum<>'analiz_ediliyor' RETURNING id`,[davaId,k.buro_id]);
   if (!baslat) return;
   after(() => analiziCalistir(davaId));

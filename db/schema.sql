@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS abonelik (
   id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   buro_id          uuid NOT NULL REFERENCES buro(id) ON DELETE CASCADE,
   talep_eden_id    uuid REFERENCES kullanici(id) ON DELETE SET NULL,
-  plan             text NOT NULL CHECK (plan IN ('aylik', 'yillik')),
+  plan             text NOT NULL,
   tutar            integer NOT NULL,          -- TL, KDV dahil
   odeme_kodu       text NOT NULL UNIQUE,      -- havale açıklamasına yazılacak kod
   durum            text NOT NULL CHECK (durum IN ('bekliyor', 'aktif', 'reddedildi')),
@@ -45,6 +45,11 @@ CREATE TABLE IF NOT EXISTS abonelik (
   karar_tarihi     timestamptz,
   aciklama         text,                      -- red nedeni veya yönetici notu
   olusturma        timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE abonelik ADD COLUMN IF NOT EXISTS analiz_kullanilan integer NOT NULL DEFAULT 0;
+ALTER TABLE abonelik DROP CONSTRAINT IF EXISTS abonelik_plan_check;
+ALTER TABLE abonelik ADD CONSTRAINT abonelik_plan_check CHECK (
+  plan IN ('aylik','yillik','bireysel_aylik','bireysel_yillik','profesyonel_aylik','profesyonel_yillik','buro_aylik','buro_yillik')
 );
 CREATE INDEX IF NOT EXISTS abonelik_buro_idx ON abonelik (buro_id, olusturma DESC);
 CREATE INDEX IF NOT EXISTS abonelik_durum_idx ON abonelik (durum, olusturma);

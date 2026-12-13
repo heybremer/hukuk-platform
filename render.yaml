@@ -34,7 +34,7 @@ services:
       - key: PLATFORM_YONETICILERI
         sync: false
       - key: TRIAL_ANALYSES
-        value: "20"
+        value: "3"
 
 databases:
   - name: dava-asistani-db
