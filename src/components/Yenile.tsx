@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 /** Analiz sürerken sayfayı birkaç saniyede bir yeniler. */
 export function Yenile({ saniye = 5 }: { saniye?: number }) {
@@ -18,9 +18,10 @@ export function Yazdir() {
 }
 
 export function Kopyala({ metin }: { metin: string }) {
+  const [durum,setDurum] = useState("Kopyala");
   return (
-    <button className="ikincil yazdirma-gizle" onClick={() => navigator.clipboard.writeText(metin)}>
-      Taslağı kopyala
+    <button className="ikincil yazdirma-gizle" onClick={()=>navigator.clipboard.writeText(metin).then(()=>setDurum("Kopyalandı")).catch(()=>setDurum("Kopyalanamadı"))}>
+      {durum}
     </button>
   );
 }

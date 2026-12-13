@@ -5,7 +5,8 @@
  * Gerçek bir kaynağa (ör. Yargıtay, UYAP emsal veya lisanslı veri sağlayıcı) bağlanırken
  * o kaynağın çıktısını bu biçime dönüştüren küçük bir adaptör yazmak yeterlidir.
  */
-import { readFileSync } from "node:fs";
+import { createInterface } from "node:readline";
+import { createReadStream, readFileSync } from "node:fs";
 import { KararGirdi } from "../src/lib/karar-sema";
 import { kararKaydet } from "../src/lib/kb";
 import { pool } from "../src/lib/db";
@@ -16,20 +17,31 @@ if (!dosya) {
   process.exit(1);
 }
 
-const ham = readFileSync(dosya, "utf8");
-const kayitlar: unknown[] = dosya.endsWith(".jsonl")
-  ? ham.split("\n").filter((s) => s.trim()).map((s) => JSON.parse(s))
-  : JSON.parse(ham);
-
-let eklendi = 0, guncellendi = 0, hatali = 0;
-for (const [i, k] of kayitlar.entries()) {
+const satirli = dosya.endsWith(".jsonl");
+const kayitlar = satirli
+  ? createInterface({input:createReadStream(dosya),crlfDelay:Infinity})
+  : JSON.parse(readFileSync(dosya, "utf8"));
+let eklendi = 0, guncellendi = 0, hatali = 0, i = 0;
+for await (const satir of kayitlar) {
+  i++;
+  if (satirli && !satir.trim()) continue;
+  let k;
+  try {
+    k = satirli ? JSON.parse(satir) : satir;
+  } catch {
+    console.error("Geçersiz JSON satırı", i);
+    hatali++;
+    continue;
+  }
   const r = KararGirdi.safeParse(k);
   if (!r.success) {
     hatali++;
-    console.error(`Kayıt ${i + 1} atlandı: ${r.error.issues.map((x) => `${x.path.join(".")}: ${x.message}`).join("; ")}`);
+    console.error(`Kayıt ${i} atlandı: ${r.error.issues.map((x) => `${x.path.join(".")}: ${x.message}`).join("; ")}`);
     continue;
   }
   (await kararKaydet(r.data)) === "eklendi" ? eklendi++ : guncellendi++;
 }
 await pool.end();
 console.log(`İçe aktarma bitti: ${eklendi} eklendi, ${guncellendi} güncellendi, ${hatali} hatalı.`);
+
+if (hatali) process.exitCode=1;

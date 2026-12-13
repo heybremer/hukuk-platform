@@ -10,7 +10,7 @@ export default async function Anasayfa() {
         <div className="giris-metni">
           <p className="alanlar">İş hukuku <span aria-hidden="true">/</span> Ceza hukuku</p>
           <h1>Dava dosyanıza <em>yakından bakın.</em></h1>
-          <p className="ozet">Dosyanızdaki riskleri ve karşı tarafın zayıf noktalarını inceleyin. Yargıtay kararlarıyla desteklenen savunma taslağınızı hazırlayın.</p>
+          <p className="ozet">Dosyanızdaki riskleri ve karşı tarafın zayıf noktalarını inceleyin. İlgili kanunları araştırın ve savunma taslağınızı hazırlayın.</p>
           <div className="eylemler">
             <Link className="dugme" href="/kayit">Ücretsiz deneyin <span aria-hidden="true">→</span></Link>
             <a href="#isleyis">Nasıl çalışır?</a>
@@ -35,9 +35,9 @@ export default async function Anasayfa() {
       <section id="isleyis" className="isleyis">
         <h2>Dosyadan savunmaya</h2>
         <ol>
-          <li><h3>Dosyanızı yükleyin</h3><p>PDF, Word veya metin dosyanızı ekleyip müvekkilinizin tarafını seçin.</p></li>
+          <li><h3>Dosyanızı yükleyin</h3><p>PDF, Word, UDF veya taranmış belgelerinizi ekleyip müvekkilinizin tarafını seçin.</p></li>
           <li><h3>Riskleri inceleyin</h3><p>Süreleri, delil eksiklerini ve usule ilişkin bulguları önem sırasıyla görün.</p></li>
-          <li><h3>Taslağı düzenleyin</h3><p>İlgili içtihatlarla hazırlanan dilekçe taslağını dosyanıza göre uyarlayın.</p></li>
+          <li><h3>Taslağı düzenleyin</h3><p>Dilekçenizi düzenleyin, sürümleri kaydedin ve Word dosyası olarak indirin.</p></li>
         </ol>
       </section>
     </>
